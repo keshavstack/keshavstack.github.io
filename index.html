@@ -3,483 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keshav — FreeAgent6, a free AI coding agent for $0</title>
-<meta name="description" content="Keshav builds FreeAgent6, a free open-source AI coding agent CLI. Claude-class AI coding for $0 with local Ollama models and free tiers — a free Claude Code alternative.">
-<meta name="keywords" content="free AI coding agent, free Claude Code alternative, Ollama coding assistant, open source AI coding tool, FreeAgent6, Keshav, keshavstack">
+<title>Keshav — FreeAgent6, an open-source AI coding agent for $0</title>
+<meta name="description" content="Keshav builds FreeAgent6, an open-source AI coding agent that runs on local Ollama models and legitimate free tiers behind a hard $0-default budget guard. Follow the build on Instagram and GitHub.">
 <meta name="author" content="Keshav">
-<meta name="robots" content="index,follow">
+<meta name="keywords" content="FreeAgent6, free AI coding agent, Ollama coding assistant, open source AI agent, local LLM, free tier router, Python CLI">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Keshav — FreeAgent6, a free AI coding agent for $0">
-<meta property="og:description" content="Open-source AI coding agent CLI. Local models + free tiers, hard $0 budget guard, updates twice a day.">
-<meta property="og:url" content="https://keshavstack.vercel.app/">
-<meta property="og:image" content="https://keshavstack.vercel.app/assets/og.svg">
-<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="canonical" href="https://keshavstack.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23070b10'/%3E%3Ctext x='18' y='68' font-size='58' fill='white' font-family='monospace'%3E%26gt;%3C/text%3E%3Crect x='58' y='52' width='26' height='10' fill='%2322d3ee'/%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Keshav","url":"https://keshavstack.vercel.app/","sameAs":["https://github.com/keshavstack","https://www.instagram.com/keshavstack.dev/","https://www.youtube.com/@caffeinatedAnimator"],"knowsAbout":["open source","AI coding agents","Python","local LLMs"],"mainEntityOfPage":"https://keshavstack.vercel.app/"}
-</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keshav — FreeAgent6">
+<meta property="og:description" content="An open-source AI coding agent designed to cost $0: local models, legitimate free tiers, automatic fallback, and a budget guard that defaults to zero.">
+<meta property="og:url" content="https://keshavstack.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07090d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Keshav","url":"https://keshavstack.vercel.app/","sameAs":["https://github.com/keshavstack","https://www.instagram.com/keshavstack.dev/"],"knowsAbout":["Open source software","AI coding agents","Local language models","Python"]}</script>
 <style>
-:root{
-  --bg:#060a0f;--card:rgba(13,20,28,.72);--line:rgba(120,180,220,.16);
-  --text:#f2f7fb;--muted:#9fb3c4;--accent:#22d3ee;--accent2:#818cf8;--accent3:#34d399;--green:#3fb950;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
-::selection{background:rgba(34,211,238,.35)}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- Aurora background (React Bits: Aurora / Soft Aurora, reimplemented) ---------- */
-.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
-  radial-gradient(1100px 520px at 85% -10%,rgba(34,211,238,.16),transparent 60%),
-  radial-gradient(900px 500px at -10% 20%,rgba(129,140,248,.14),transparent 60%),
-  var(--bg)}
-.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-.aurora i:nth-child(1){background:radial-gradient(circle,rgba(34,211,238,.55),transparent 65%);top:-28vmax;left:-12vmax;animation:drift1 22s ease-in-out infinite alternate}
-.aurora i:nth-child(2){background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%);top:-20vmax;right:-18vmax;animation:drift2 28s ease-in-out infinite alternate}
-.aurora i:nth-child(3){background:radial-gradient(circle,rgba(52,211,153,.32),transparent 65%);bottom:-38vmax;left:32vw;animation:drift1 34s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(9vmax,6vmax) scale(1.15) rotate(24deg)}}
-@keyframes drift2{to{transform:translate(-8vmax,9vmax) scale(.88) rotate(-20deg)}}
-/* dot grid + grain */
-.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:radial-gradient(rgba(160,210,240,.13) 1px,transparent 1.4px);background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%);
-          mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
-.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-  animation:grain 9s steps(6) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-3%,-2%)}80%{transform:translate(4%,4%)}}
-/* cursor glow (React Bits: Glow Cursor) */
-#glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;
-  background:radial-gradient(circle,rgba(34,211,238,.13),rgba(129,140,248,.06) 42%,transparent 68%);will-change:transform}
-/* scroll progress */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 12px rgba(34,211,238,.7)}
-
-.wrap{max-width:1080px;margin:auto;padding:0 20px;position:relative}
-
-/* ---------- Nav (pill hover fill) ---------- */
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap;animation:fadeDown .9s var(--ease) both}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
-.logo{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem}
-.logo b{color:var(--accent);animation:blink 1.15s steps(1) infinite}
+:root{--bg:#07090d;--bg2:#0b0e14;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--text:#f2f5f9;--muted:#a7b0bf;--faint:#6f7a8c;--cyan:#38e1ff;--violet:#8b7cff;--green:#3ddc97;--amber:#ffc46b;--radius:20px;--max:1180px;--ease:cubic-bezier(.22,1,.36,1);--font:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(56,225,255,.32);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.backdrop{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1100px 620px at 50% -12%,#12203a 0%,transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 42%)}
+.aurora{position:absolute;inset:-22% -12%;filter:blur(72px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s var(--ease) infinite alternate}
+.aurora i:nth-child(1){width:52vw;height:52vw;left:-8%;top:-18%;background:radial-gradient(circle,rgba(56,225,255,.5),transparent 65%)}
+.aurora i:nth-child(2){width:46vw;height:46vw;right:-10%;top:-6%;background:radial-gradient(circle,rgba(139,124,255,.48),transparent 65%);animation-delay:-7s}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:34%;top:26%;background:radial-gradient(circle,rgba(61,220,151,.26),transparent 65%);animation-delay:-13s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.14)}}
+.beams{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 118px,rgba(255,255,255,.028) 118px 119px);mask-image:linear-gradient(180deg,#000,transparent 72%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(880px 560px at 50% 0%,#000 30%,transparent 78%)}
+.noise{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(56,225,255,.09),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--green))}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--cyan);pointer-events:none;z-index:70}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,9,13,.78);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700}
+.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#101826,#0a0f18);border:1px solid var(--line2);font-family:var(--mono);font-size:14px;color:var(--cyan)}
+.logo-mark b{color:var(--green);animation:blink 1.15s steps(1) infinite;font-weight:400}
 @keyframes blink{50%{opacity:0}}
-nav .links{display:flex;gap:6px;flex-wrap:wrap}
-nav .links a{color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;position:relative;overflow:hidden;transition:color .35s;z-index:1}
-nav .links a::before{content:"";position:absolute;inset:0;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35);border-radius:999px;transform:translateY(105%);transition:transform .45s var(--ease);z-index:-1}
-nav .links a:hover{color:var(--text)}nav .links a:hover::before{transform:none}
-
-/* ---------- Hero ---------- */
-.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
-.eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;margin:0;animation:fadeUp .9s .1s var(--ease) both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-/* Split Text + Gradient/Shiny Text */
-h1{font-size:clamp(3.4rem,9vw,6.2rem);line-height:1.02;margin:.12em 0 .18em;letter-spacing:-.02em;font-weight:800}
-h1 .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(10px);
-  background:linear-gradient(110deg,#fff 15%,var(--accent) 42%,var(--accent2) 62%,#fff 88%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:chIn .95s var(--ease) forwards,shine 7s 1.4s ease-in-out infinite}
-@keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
-/* Rotating Text */
-.rotator{display:flex;align-items:center;gap:.55em;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);margin:.1em 0 .4em;animation:fadeUp .9s .55s var(--ease) both}
-.rotator .slot{position:relative;display:inline-block;height:1.45em;overflow:hidden;vertical-align:bottom;min-width:11.5em}
-.rotator .slot span{position:absolute;left:0;top:0;white-space:nowrap;color:var(--text);font-weight:700;opacity:0;transform:translateY(110%) rotateX(-70deg);transform-origin:50% 100%;transition:transform .65s var(--ease),opacity .45s}
-.rotator .slot span.on{opacity:1;transform:none}
-.rotator .slot span.off{opacity:0;transform:translateY(-110%) rotateX(70deg)}
-.lede{color:var(--muted);font-size:1.15rem;max-width:34em;animation:fadeUp .9s .7s var(--ease) both}
-.lede strong{color:var(--text)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;animation:fadeUp .9s .85s var(--ease) both}
-/* Magnet + Glare Hover + Star Border buttons */
-.btn{position:relative;display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:650;border:1px solid var(--line);color:var(--text);overflow:hidden;transition:box-shadow .4s,border-color .4s;will-change:transform;background:rgba(13,20,28,.55);backdrop-filter:blur(8px)}
-.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .65s var(--ease)}
-.btn:hover::after{left:130%}
-.btn:hover{border-color:rgba(34,211,238,.55);box-shadow:0 10px 34px rgba(34,211,238,.22)}
-.btn.primary{background:linear-gradient(120deg,var(--accent),#38bdf8);color:#04222b;border-color:transparent}
-.btn.primary::before{content:"";position:absolute;inset:-2px;border-radius:14px;padding:2px;pointer-events:none;
-  background:conic-gradient(from var(--a,0deg),transparent 0 72%,#fff 86%,transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  animation:orbit 3.4s linear infinite}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--muted)}
+.nav nav a{position:relative;padding:4px 0;transition:color .25s}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav nav a:hover{color:var(--text)}.nav nav a:hover::after{transform:scaleX(1)}
+.nav-cta{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);transition:.25s}
+.nav-cta:hover{border-color:rgba(56,225,255,.55);background:rgba(56,225,255,.08)}
+main{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:104px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);padding:7px 13px;border:1px solid rgba(56,225,255,.28);border-radius:999px;background:rgba(56,225,255,.06)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:750}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:22px 0 16px;max-width:780px}
+h3{font-size:1.14rem;letter-spacing:-.015em}
+.lede{color:var(--muted);font-size:clamp(1.02rem,1.6vw,1.16rem);max-width:740px}
+.rule{height:1px;margin-top:44px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.hero{padding:168px 0 30px;text-align:center}
+.hero .eyebrow{margin-bottom:28px}
+.hero-name{font-size:clamp(4.4rem,13vw,9rem);line-height:.96}
+.hero-name .ch{display:inline-block;background:linear-gradient(115deg,#fff 18%,#bfefff 38%,var(--cyan) 52%,var(--violet) 68%,#fff 88%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite,letterIn .9s var(--ease) both;animation-delay:0s,calc(var(--i)*70ms)}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes letterIn{from{opacity:0;transform:translateY(46px) rotate(4deg);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero-role{margin-top:20px;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:650;letter-spacing:-.02em;color:#dbe4f0}
+.rotator{color:var(--cyan)}.rotator span{display:inline-block;animation:flipIn .55s var(--ease) both}
+@keyframes flipIn{from{opacity:0;transform:translateY(14px) rotateX(72deg)}to{opacity:1;transform:none}}
+.hero-sub{margin:22px auto 0;max-width:710px;color:var(--muted);font-size:1.08rem}
+.hero-sub strong{color:var(--text)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:650;font-size:15px;border:1px solid var(--line2);background:var(--panel);transition:border-color .25s,background .25s,box-shadow .25s;will-change:transform}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{border-color:rgba(56,225,255,.6);background:rgba(56,225,255,.07)}
+.btn-primary{background:#eef6ff;color:#071018;border-color:transparent;box-shadow:0 10px 36px rgba(56,225,255,.22)}
+.btn-primary:hover{background:#fff;box-shadow:0 14px 44px rgba(56,225,255,.32)}
+.btn-primary::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 72%,var(--cyan) 84%,var(--violet) 92%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 3.4s linear infinite}
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes orbit{to{--a:360deg}}
-
-/* ---------- Terminal (typing + tilt + border glow) ---------- */
-.term-wrap{perspective:1100px;animation:fadeUp 1s .5s var(--ease) both}
-.term{background:rgba(9,14,20,.86);border:1px solid var(--line);border-radius:16px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;overflow-x:auto;
-  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 70px rgba(34,211,238,.13);backdrop-filter:blur(10px);transition:box-shadow .45s;will-change:transform;position:relative}
-.term:hover{box-shadow:0 30px 84px rgba(0,0,0,.55),0 0 96px rgba(34,211,238,.24)}
-.term .bar{display:flex;gap:8px;margin-bottom:14px;align-items:center}
-.dot{width:12px;height:12px;border-radius:50%;background:#2a3b4d}.dot:first-child{background:#f78166}.dot:nth-child(2){background:#e3b341}.dot:nth-child(3){background:#3fb950}
-.term .title{margin-left:8px;color:var(--muted);font-size:.8rem}
-.term pre{margin:0;white-space:pre-wrap}
-.term .line{display:block;min-height:1.6em}
-.p{color:var(--accent)}.g{color:var(--green)}.m{color:var(--muted)}
-.caret{display:inline-block;width:.58em;height:1.05em;background:var(--accent);vertical-align:-.16em;margin-left:2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 10px rgba(34,211,238,.8)}
-.float-chip{position:absolute;right:-12px;top:-16px;background:rgba(13,20,28,.92);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-/* ---------- Marquee (Logo Loop) ---------- */
-.marquee{margin:26px 0 6px;padding:16px 0;border-block:1px solid var(--line);overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee .track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.marquee span{display:inline-flex;align-items:center;gap:34px;padding-right:34px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;white-space:nowrap}
-.marquee b{color:var(--accent);font-weight:400}
-@keyframes scrollX{to{transform:translateX(-50%)}}
-
-/* ---------- Sections / scroll reveal (Animated Content) ---------- */
-section{padding:52px 0}
-h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 8px;letter-spacing:-.015em}
-h2 .grad{background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);margin-top:0;max-width:46em}
-.reveal{opacity:0;transform:translateY(34px);filter:blur(7px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
-.reveal.in{opacity:1;transform:none;filter:none}
-.rule{height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);border-radius:2px;margin:14px 0 4px;transition:width 1.3s var(--ease)}
-.in .rule,.rule.in{width:min(340px,70%)}
-
-/* ---------- Spotlight / Magic Bento cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
-.card{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden;backdrop-filter:blur(8px);
-  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;will-change:transform}
-.card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,238,.17),transparent 62%)}
-.card::after{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;opacity:0;transition:opacity .45s;pointer-events:none;
-  background:radial-gradient(300px circle at var(--mx) var(--my),rgba(34,211,238,.85),transparent 65%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.35);box-shadow:0 22px 48px rgba(0,0,0,.42)}
-.card:hover::before,.card:hover::after{opacity:1}
-.card h3{margin:.1em 0 .45em;font-size:1.12rem}
-.card p{color:var(--muted);margin:0}
-.card .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:ui-monospace,monospace;font-weight:700;color:var(--accent);
-  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);margin-bottom:14px;transition:transform .5s var(--ease)}
-.card:hover .icon{transform:rotate(-8deg) scale(1.1)}
-code{background:#12202e;padding:2px 7px;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:#bae6fd}
-
-/* install bar */
-.install{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(9,14,20,.86);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;transition:border-color .4s,box-shadow .4s}
-.install:hover{border-color:rgba(34,211,238,.45);box-shadow:0 0 44px rgba(34,211,238,.14)}
-button.copy{background:linear-gradient(120deg,var(--accent),#38bdf8);border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;color:#04222b;transition:transform .3s var(--ease),box-shadow .3s}
-button.copy:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(34,211,238,.35)}
-button.copy:active{transform:scale(.96)}
-
-/* ---------- Stats (Count Up) ---------- */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;text-align:center}
-.stat{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 18px;overflow:hidden;backdrop-filter:blur(8px);transition:transform .5s var(--ease),border-color .4s}
-.stat::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;background:radial-gradient(320px circle at var(--mx) var(--my),rgba(129,140,248,.2),transparent 62%)}
-.stat:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(129,140,248,.45)}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--faint)}
+.hero-note code{font-family:var(--mono);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px;text-align:left}
+.stat{position:relative;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(56,225,255,.13),transparent 62%);opacity:0;transition:opacity .35s}
 .stat:hover::before{opacity:1}
-.stat strong{font-size:2.15rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums;
-  background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-size:.94rem}
-
-/* ---------- Footer ---------- */
-footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted)}
-footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-footer .links a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 17px;background:rgba(13,20,28,.55);transition:transform .4s var(--ease),border-color .35s,box-shadow .4s}
-footer .links a:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);box-shadow:0 12px 28px rgba(34,211,238,.18)}
-
-/* click spark */
-.spark{position:fixed;z-index:80;width:7px;height:2px;border-radius:2px;background:var(--accent);pointer-events:none;box-shadow:0 0 8px rgba(34,211,238,.9)}
-
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:34px;gap:30px}
-  .float-chip{right:8px}
-  .rotator .slot{min-width:0}
-  #glow{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  .reveal,h1 .ch{opacity:1!important;transform:none!important;filter:none!important}
-  .marquee .track{animation:none;flex-wrap:wrap;width:auto}
-  .grain,#glow{display:none}
-}
+.stat b{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1}
+.stat b em{font-style:normal;color:var(--cyan)}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.marquee{margin-top:56px;border-block:1px solid var(--line);padding:18px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:scroll 30s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:flex;align-items:center;gap:52px;white-space:nowrap}
+.marquee-track i{width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.65}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,var(--panel2),var(--panel) 55%);padding:28px;overflow:hidden;transition:transform .45s var(--ease),border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(56,225,255,.12),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(56,225,255,.75),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card p{color:var(--muted);font-size:14.5px;margin-top:9px}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(56,225,255,.06);color:var(--cyan);margin-bottom:18px;transition:transform .45s var(--ease)}
+.card:hover .icon{transform:translateY(-3px) rotate(-5deg) scale(1.06)}
+.icon svg{width:20px;height:20px}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}.span6{grid-column:span 6}
+.card ul{list-style:none;margin-top:14px;display:grid;gap:8px;color:var(--muted);font-size:14px}
+.card li{padding-left:20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:var(--cyan)}
+code.inline{font-family:var(--mono);font-size:.88em;color:#c9f3ff;background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.16);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.checks{list-style:none;margin-top:28px;display:grid;gap:16px}
+.checks li{display:flex;gap:14px;color:var(--muted);font-size:15px}
+.checks b{color:var(--text)}
+.check{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.4);color:var(--green);font-size:12px;margin-top:2px}
+.term-wrap{perspective:1200px;position:relative}
+.term{border:1px solid var(--line2);border-radius:18px;background:linear-gradient(170deg,#0d1320,#080b11 60%);box-shadow:0 34px 90px rgba(0,0,0,.55);overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease);position:relative}
+.term::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,rgba(56,225,255,.8),rgba(139,124,255,.8),transparent 72%);background-size:240% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 4.5s linear infinite;pointer-events:none}
+@keyframes beam{to{background-position:-240% 0}}
+.term-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--faint)}
+.dot{width:11px;height:11px;border-radius:50%}.term-head span{margin-left:8px}
+.term-body{padding:22px;font-family:var(--mono);font-size:13.5px;line-height:1.85;min-height:330px;white-space:pre-wrap;word-break:break-word}
+.term-body .p{color:var(--green)}.term-body .c{color:#e8f4ff}.term-body .o{color:var(--muted)}
+.term-body .ok{color:var(--green)}.term-body .warn{color:var(--amber)}.term-body .acc{color:var(--cyan)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--cyan);vertical-align:text-bottom;animation:blink 1s steps(1) infinite;box-shadow:0 0 12px rgba(56,225,255,.8)}
+.chip{position:absolute;right:-14px;top:-18px;padding:10px 16px;border-radius:999px;background:rgba(10,16,24,.92);border:1px solid rgba(61,220,151,.45);font-family:var(--mono);font-size:12.5px;color:var(--green);box-shadow:0 16px 40px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite;z-index:2}
+@keyframes float{50%{transform:translateY(-9px)}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px;counter-reset:step}
+.step{position:relative;padding:24px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.14em}
+.step h3{margin:12px 0 7px;font-size:1.02rem}
+.step p{color:var(--muted);font-size:13.5px;line-height:1.6}
+.step .cost{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;border:1px solid rgba(61,220,151,.4);color:var(--green);background:rgba(61,220,151,.07)}
+.step.paid .cost{border-color:rgba(255,196,107,.45);color:var(--amber);background:rgba(255,196,107,.07)}
+.step::after{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.step.in::after{transform:scaleX(1)}
+.table-wrap{margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);overflow:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:18px 22px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+td{padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .25s}tbody tr:hover{background:rgba(56,225,255,.04)}
+td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+td code{font-family:var(--mono);font-size:13px;color:#c9f3ff}
+.code{position:relative;border:1px solid var(--line);border-radius:16px;background:#080b11;padding:22px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.9;overflow:auto;white-space:pre}
+.code .cm{color:var(--faint)}.code .p{color:var(--green)}
+.copy{position:absolute;top:12px;right:12px;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:6px 12px;cursor:pointer;transition:.25s}
+.copy:hover{color:var(--text);border-color:rgba(56,225,255,.55)}
+.install-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.install-grid h3{margin-bottom:14px}
+.note{margin-top:16px;color:var(--faint);font-size:13.5px;max-width:780px}
+.timeline{margin-top:48px;border-left:1px solid var(--line2);padding-left:34px;display:grid;gap:38px;position:relative}
+.timeline::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:var(--fill,0%);background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.t-item{position:relative}
+.t-item::before{content:"";position:absolute;left:-41px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(56,225,255,.55)}
+.t-item .ver{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+.t-item h3{margin:7px 0 6px}
+.t-item p{color:var(--muted);font-size:14.5px;max-width:720px}
+.faq{margin-top:44px;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;transition:border-color .3s}
+details[open]{border-color:rgba(56,225,255,.4)}
+summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--cyan);font-size:20px;transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--muted);font-size:14.5px;max-width:860px}
+.connect{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.connect-card{display:flex;flex-direction:column;gap:6px;padding:34px}
+.connect-card .handle{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:750;letter-spacing:-.025em}
+.connect-card .arrow{margin-top:18px;font-weight:650;color:var(--cyan);display:inline-flex;gap:8px;align-items:center}
+.connect-card .arrow i{font-style:normal;transition:transform .35s var(--ease)}
+.connect-card:hover .arrow i{transform:translateX(5px)}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:44px 0 56px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;color:var(--faint);font-size:13.5px}
+footer .links{display:flex;gap:24px}
+footer a:hover{color:var(--text)}
+@media(max-width:920px){.nav nav{display:none}.stats{grid-template-columns:1fr 1fr}.split,.install-grid,.connect{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.span3,.span2,.span4{grid-column:span 6}section{padding-top:78px}.hero{padding-top:138px}.chip{right:8px}#glow{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.term-body{font-size:12px;min-height:290px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="grid-bg" aria-hidden="true"></div>
-<div id="glow" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div id="progress" aria-hidden="true"></div>
-
-<div class="wrap">
-<nav aria-label="Main">
-<a class="logo" href="/">&gt; keshavstack<b>_</b></a>
-<div class="links">
-<a href="#freeagent6">FreeAgent6</a><a href="#about">About</a><a href="#links">Links</a>
-<a href="https://github.com/keshavstack" target="_blank" rel="noopener noreferrer">GitHub</a>
-<a href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<div class="backdrop" aria-hidden="true"><div class="aurora"><i></i><i></i><i></i></div><div class="beams"></div><div class="grid"></div><div class="noise"></div></div>
+<div id="glow" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+<header id="header"><div class="nav">
+<a class="logo" href="#top" aria-label="Keshav — home"><span class="logo-mark">&gt;<b>_</b></span>Keshav</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#freeagent6">FreeAgent6</a><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+<a class="nav-cta magnetic" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+</div></header>
+<main id="top">
+<div class="hero">
+<span class="eyebrow" id="eyebrow">Open source · Built in public</span>
+<h1 class="hero-name" id="heroName" aria-label="Keshav">Keshav</h1>
+<p class="hero-role">I build <span class="rotator" id="rotator"><span>free AI coding tools</span></span></p>
+<p class="hero-sub">I am the developer behind <strong>FreeAgent6</strong> — an open-source AI coding agent designed to cost <strong>$0</strong>. It runs on local models and legitimate free tiers, falls back automatically when a provider rate-limits you, and enforces a hard budget guard that defaults to zero, so a paid provider is never called unless you explicitly raise the cap.</p>
+<div class="cta-row">
+<a class="btn btn-primary magnetic" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>View FreeAgent6 on GitHub</a>
+<a class="btn magnetic" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Follow @keshavstack.dev</a>
 </div>
-</nav>
-
-<header class="hero">
-<div>
-<p class="eyebrow" id="eyebrow">Open-source developer · India</p>
-<h1 aria-label="Keshav"><span aria-hidden="true" id="split-name">Keshav</span></h1>
-<p class="rotator"><span>I build</span><span class="slot" id="rotator" aria-hidden="true">
-<span class="on">free AI coding tools</span><span>open source, in public</span><span>local-first automation</span><span>animated shorts</span>
-</span><span class="sr-only">free AI coding tools, open source in public, local-first automation, and animated shorts</span></p>
-<p class="lede">I build <strong>FreeAgent6</strong> — a free, open-source AI coding agent that runs in your terminal for <strong>$0</strong>, using local models and free tiers instead of a $20/month subscription.</p>
-<div class="cta">
-<a class="btn primary magnet" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">★ Star FreeAgent6 on GitHub</a>
-<a class="btn magnet" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Follow @keshavstack.dev</a>
-</div>
-</div>
-<div class="term-wrap">
-<div class="term" id="terminal" aria-label="FreeAgent6 terminal example">
-<span class="float-chip">$0.00 spent</span>
-<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">freeagent6 — terminal</span></div>
-<pre id="term-body"><span class="line"><span class="p">$</span> freeagent6 review</span><span class="line"><span class="g">✓</span> diff checked — no secrets, no debug code</span><span class="line"><span class="p">$</span> freeagent6 test</span><span class="line"><span class="g">✓</span> 140 passed</span><span class="line"><span class="p">$</span> freeagent6 usage</span><span class="line"><span class="m">total spent:</span> <span class="g">$0.00</span> <span class="m">(budget guard on)</span></span></pre>
-</div>
-</div>
-</header>
-
-<div class="marquee" aria-hidden="true"><div class="track" id="marquee-track">
-<span>Ollama <b>◆</b></span><span>Gemini free tier <b>◆</b></span><span>Groq <b>◆</b></span><span>OpenRouter <b>◆</b></span><span>Python 3.10+ <b>◆</b></span><span>Zero dependencies <b>◆</b></span><span>MIT licensed <b>◆</b></span><span>$0 budget guard <b>◆</b></span><span>Updates 2× daily <b>◆</b></span>
-</div></div>
-
-<section id="freeagent6">
-<div class="reveal">
-<h2>FreeAgent6 — <span class="grad">Claude-class AI coding for $0</span></h2>
-<div class="rule"></div>
-<p class="sub">A free Claude Code alternative for developers who don't want another subscription. Zero runtime dependencies, MIT licensed, Python 3.10+.</p>
-</div>
-<div class="grid">
-<article class="card reveal" style="--d:.05s"><div class="icon">&gt;_</div><h3>Local + free tiers</h3><p>Routes through local Ollama first, then Gemini, Groq and OpenRouter free tiers, with automatic fallback when a limit hits.</p></article>
-<article class="card reveal" style="--d:.15s"><div class="icon">$0</div><h3>Hard $0 budget guard</h3><p>A daily quota tracker and budget guard make sure it can never quietly charge you.</p></article>
-<article class="card reveal" style="--d:.25s"><div class="icon">✓</div><h3>Reviews its own work</h3><p><code>freeagent6 review</code> checks diffs for secrets and bugs; <code>freeagent6 test</code> runs your tests and explains failures.</p></article>
-<article class="card reveal" style="--d:.35s"><div class="icon">{ }</div><h3>Whole-project context</h3><p>Attach files and folders with <code>--context</code>, export and import sessions, track every cent of usage.</p></article>
-</div>
-<div class="reveal" style="--d:.15s">
-<p style="margin-top:28px">Install from source:</p>
-<div class="install"><span id="install-cmd">git clone https://github.com/keshavstack/freeagent6.git</span><button class="copy" type="button" data-copy="install-cmd">Copy</button></div>
-</div>
-</section>
-
-<section aria-label="Project stats">
+<p class="hero-note">MIT licensed · Python 3.10+ · Zero runtime dependencies</p>
 <div class="stats">
-<div class="stat reveal" style="--d:.05s"><strong data-count="140">140</strong><span>automated tests passing</span></div>
-<div class="stat reveal" style="--d:.15s"><strong data-count="2" data-suffix="× daily">2× daily</strong><span>updates, shipped in public</span></div>
-<div class="stat reveal" style="--d:.25s"><strong data-count="0" data-prefix="$">$0</strong><span>default budget, enforced</span></div>
-<div class="stat reveal" style="--d:.35s"><strong>MIT</strong><span>open-source license</span></div>
+<div class="stat reveal"><b><span data-count="140">0</span></b><span>Automated tests passing in the current v0.4.0 build</span></div>
+<div class="stat reveal" style="--d:1"><b><em>$</em><span data-count="0">0</span></b><span>Default monthly budget. Paid routes stay blocked until you raise it</span></div>
+<div class="stat reveal" style="--d:2"><b><span data-count="5">0</span></b><span>Provider routes in the fallback chain, local first</span></div>
+<div class="stat reveal" style="--d:3"><b><span data-count="2">0</span>×</b><span>Public updates a day — bug fixes first, then one real improvement</span></div>
 </div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"><span>Ollama — local<i></i>Gemini free tier<i></i>Groq free plan<i></i>OpenRouter :free<i></i>Python standard library<i></i>MIT licence<i></i>Zero dependencies<i></i>$0 budget guard<i></i></span></div></div>
+</div>
 
+<!-- ================= ABOUT ================= -->
 <section id="about">
-<div class="reveal">
-<h2>What I <span class="grad">do</span></h2>
-<div class="rule"></div>
+<span class="eyebrow reveal">About</span>
+<h2 class="reveal">Software for developers who cannot pay for AI tools.</h2>
+<p class="lede reveal">Most AI coding tools assume a monthly subscription. Students, hobbyists, and developers without a card that works internationally are left out. I build in the open to close that gap — starting with a coding agent whose default price is not a trial, not a teaser rate, but zero, enforced in code.</p>
+<div class="bento">
+<article class="card span3 reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+<h3>What I do</h3><p>I design and maintain FreeAgent6 end to end: the agent loop, the free-first provider router, quota tracking, the budget guard, safety controls, tests, documentation, and releases. Every change is public, tested, and explained in the changelog.</p></article>
+<article class="card span3 reveal" style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+<h3>How I work</h3><p>Small, verifiable steps. Bug hunt first, then one real improvement per update, twice a day. No cosmetic commits, no inflated claims, no fake engagement — growth comes from real users, real downloads, and real contributors, or it does not count.</p></article>
+<article class="card span2 reveal"><p class="tag">Principle 01</p><h3 style="margin-top:10px">Free means free</h3><p>Local models that never expire, plus legitimate free tiers you sign up for yourself. No payment bypass, no promo abuse, no account farming, nobody else's keys.</p></article>
+<article class="card span2 reveal" style="--d:1"><p class="tag">Principle 02</p><h3 style="margin-top:10px">Honest by default</h3><p>Free tiers churn and model quality varies by route. The documentation says so plainly, with dated sources, instead of promising what a free tier cannot guarantee.</p></article>
+<article class="card span2 reveal" style="--d:2"><p class="tag">Principle 03</p><h3 style="margin-top:10px">Auditable</h3><p>Python standard library only, zero runtime dependencies. The whole tool can be read and audited in an afternoon, and runs anywhere Python 3.10+ runs.</p></article>
 </div>
-<div class="grid">
-<article class="card reveal" style="--d:.05s"><div class="icon">◈</div><h3>Open source</h3><p>Building FreeAgent6 in public on GitHub — bug hunts, features and releases twice a day.</p></article>
-<article class="card reveal" style="--d:.15s"><div class="icon">⚡</div><h3>AI tools</h3><p>Practical, free-first AI developer tooling: local LLMs, free tiers, automation that respects your wallet.</p></article>
-<article class="card reveal" style="--d:.25s"><div class="icon">▶</div><h3>Animated shorts</h3><p>Creator of the stickman zombie series on YouTube as <a href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">CaffeinatedAnimator</a>.</p></article>
+<div class="rule"></div>
+</section>
+
+<!-- ================= FLAGSHIP ================= -->
+<section id="freeagent6">
+<div class="split">
+<div>
+<span class="eyebrow reveal">Flagship project · v0.4.0</span>
+<h2 class="reveal">FreeAgent6 reviews its own work — then runs your tests.</h2>
+<p class="lede reveal">A terminal coding agent with a free-first router at its core. Ask it to implement a change, review the diff for secrets and bugs, run the test suite, and explain what failed — without a subscription anywhere in the loop.</p>
+<ul class="checks">
+<li class="reveal"><span class="check">✓</span><span><b>Diff preview before every write.</b> See exactly what will change, confirm it, or run <code class="inline">--dry-run</code> and touch nothing.</span></li>
+<li class="reveal" style="--d:1"><span class="check">✓</span><span><b>Confirmation-gated tools.</b> File edits, shell, and git actions are sandboxed to your project root; path escapes are refused.</span></li>
+<li class="reveal" style="--d:2"><span class="check">✓</span><span><b>Resumable sessions.</b> Name a session, close the terminal, pick it up tomorrow — export, import, and prune included.</span></li>
+<li class="reveal" style="--d:3"><span class="check">✓</span><span><b>Project-aware context.</b> Reads <code class="inline">AGENTS.md</code>, respects <code class="inline">.gitignore</code>, and understands your git diff.</span></li>
+</ul>
+<div class="cta-row reveal" style="justify-content:flex-start;margin-top:34px">
+<a class="btn btn-primary magnetic" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">Read the source</a>
+<a class="btn magnetic" href="#install">Install in two minutes</a>
+</div>
+</div>
+<div class="term-wrap reveal" style="--d:1">
+<div class="chip">$0.00 spent this month</div>
+<div class="term" id="term">
+<div class="term-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>freeagent6 — review · test · usage</span></div>
+<div class="term-body" id="termBody" aria-label="Terminal example: freeagent6 review catches a hard-coded credential and a missing test, freeagent6 test passes 140 tests, usage shows zero dollars spent."></div>
+</div>
+</div>
+</div>
+<div class="rule"></div>
+</section>
+
+<!-- ================= HOW $0 WORKS ================= -->
+<section id="how">
+<span class="eyebrow reveal">How the $0 promise works</span>
+<h2 class="reveal">Local first. Free tiers next. Paid never — unless you say so.</h2>
+<p class="lede reveal">The router tries providers in order and moves on automatically when one rate-limits or errors. Daily quotas are tracked per provider, capped routes are skipped instead of retried into a wall, and the budget guard hard-stops paid routes at the cap you set — which defaults to $0.</p>
+<div class="steps">
+<article class="step reveal"><h3>Ollama, on your machine</h3><p>A local coding model such as <code class="inline">qwen3-coder</code>. Unlimited, offline, no account, never expires. This route alone is a complete $0 setup.</p><span class="cost">FREE · UNLIMITED</span></article>
+<article class="step reveal" style="--d:1"><h3>Gemini free tier</h3><p>Flash and Flash-Lite models through Google AI Studio, with per-model daily caps. No card required to start.</p><span class="cost">FREE TIER</span></article>
+<article class="step reveal" style="--d:2"><h3>Groq free plan</h3><p>Fast hosted inference on a free plan. Daily token caps usually bind before request caps, so the router plans around them.</p><span class="cost">FREE PLAN</span></article>
+<article class="step reveal" style="--d:3"><h3>OpenRouter :free</h3><p>Free-roster models behind one key. The roster rotates, which is exactly why it sits behind three other routes.</p><span class="cost">FREE MODELS</span></article>
+<article class="step paid reveal" style="--d:4"><h3>Anthropic, opt-in</h3><p>An optional paid route using your own key. At the default $0 budget it is simply never called — blocked by design, not by vigilance.</p><span class="cost">PAID · BLOCKED AT $0</span></article>
+</div>
+<p class="note reveal">Free-tier limits change often. The figures in the project documentation were verified in December 2026 with sources, stale presets are removed when providers retire them, and every call is recorded in a local usage log so you can audit the $0 claim yourself.</p>
+<div class="rule"></div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+<span class="eyebrow reveal">Capabilities</span>
+<h2 class="reveal">A real agent loop, not a chat wrapper.</h2>
+<p class="lede reveal">Everything below ships in the current release and is covered by the test suite. Nothing here is a roadmap item dressed up as a feature.</p>
+<div class="bento">
+<article class="card span4 reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="17" r="3"/></svg></div>
+<h3>Review before you commit</h3><p><code class="inline">freeagent6 review</code> runs deterministic offline checks on your diff — hard-coded credential patterns, debug output, TODO markers, dynamic code execution, secret-looking files, code without tests, oversized changes — then adds an AI review through the free-first router when a provider answers. <code class="inline">--strict</code> exits non-zero on serious findings, so it works as a CI gate.</p>
+<ul><li>Offline checks always run at $0, no provider needed</li><li><code class="inline">--offline</code>, <code class="inline">--unstaged</code>, and <code class="inline">--json</code> modes</li></ul></article>
+<article class="card span2 reveal" style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg></div>
+<h3>Test runner</h3><p><code class="inline">freeagent6 test</code> detects unittest, pytest, npm, cargo, go, or make, runs the suite with a timeout, and returns a clean pass/fail summary.</p></article>
+<article class="card span2 reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
+<h3>Explain any file</h3><p><code class="inline">freeagent6 explain &lt;file&gt;</code> gives a plain-language tour of a module, with an optional <code class="inline">--focus</code> to aim it at one question. Read-only.</p></article>
+<article class="card span2 reveal" style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+<h3>Attach project context</h3><p><code class="inline">--context 'src/*.py'</code> attaches matching files to <code class="inline">ask</code> or <code class="inline">chat</code>, capped at 20 files / 60 KB so prompts stay sane.</p></article>
+<article class="card span2 reveal" style="--d:2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+<h3>Sessions that persist</h3><p>Named, resumable conversations with local history compaction, plus <code class="inline">sessions export / import / prune</code> for moving work between machines.</p></article>
+<article class="card span3 reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+<h3>Usage you can audit</h3><p><code class="inline">freeagent6 usage --days 7</code> shows requests, tokens, and cost estimates per day, with CSV export for your own records. Estimates only — your provider's billing page stays the source of truth, and at the default budget the number that matters reads $0.00.</p></article>
+<article class="card span3 reveal" style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+<h3>Security controls built in</h3><p>Keys are read only from environment variables — never config files, never written to disk, never logged. A built-in secret scanner and pre-commit hook block key patterns and <code class="inline">.env</code> files from reaching git, and CI runs the same scan.</p></article>
+<article class="card span3 reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+<h3>Doctor, not guesswork</h3><p><code class="inline">freeagent6 doctor</code> shows which routes are ready, your budget, and your $0 runway. <code class="inline">--live</code> probes provider health with latency; <code class="inline">--fix</code> prints the exact fix for every unready route instead of a stack trace.</p></article>
+<article class="card span3 reveal" style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+<h3>Scriptable by design</h3><p><code class="inline">--json</code> output for CI, shell completions for bash, zsh, and fish, named configuration profiles (offline at home, free-cloud on a laptop), streaming responses, and atomic multi-file edits with rollback.</p></article>
+</div>
+<div class="rule"></div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section id="architecture">
+<span class="eyebrow reveal">Architecture</span>
+<h2 class="reveal">Four layers. No framework. Nothing to phone home.</h2>
+<p class="lede reveal">The codebase mirrors the diagram in the repository: a CLI layer, an agent loop with confirmation-gated tools, a free-first router, and provider transports — standard library only, throughout. No telemetry; network traffic goes only to providers you configured, and nowhere at all in offline or demo use.</p>
+<div class="bento">
+<article class="card span3 reveal"><p class="tag">Layer 01 · CLI</p><h3 style="margin-top:10px">Commands and configuration</h3><p><code class="inline">ask</code>, <code class="inline">chat</code>, <code class="inline">review</code>, <code class="inline">test</code>, <code class="inline">explain</code>, <code class="inline">doctor</code>, <code class="inline">sessions</code>, <code class="inline">usage</code>, <code class="inline">config</code>, <code class="inline">completions</code>. Strict validation means a typo in your config fails fast with a clear message instead of being silently ignored.</p></article>
+<article class="card span3 reveal" style="--d:1"><p class="tag">Layer 02 · Agent loop</p><h3 style="margin-top:10px">Context, tools, confirmations</h3><p>.gitignore-aware project context, <code class="inline">AGENTS.md</code> instructions, tool calls for files, shell, and git — each write previewed as a diff and confirmed by you, inside a project-root sandbox.</p></article>
+<article class="card span3 reveal"><p class="tag">Layer 03 · Router</p><h3 style="margin-top:10px">Fallback, quotas, budget guard</h3><p>Automatic fallback on HTTP 429 and provider errors, bounded retry with backoff on transient failures, daily quota tracking, and the hard monthly budget guard that defaults to $0.</p></article>
+<article class="card span3 reveal" style="--d:1"><p class="tag">Layer 04 · Transports</p><h3 style="margin-top:10px">Providers and the offline mock</h3><p>Ollama, OpenAI-compatible streaming, Anthropic, and a fully offline mock provider powering <code class="inline">freeagent6 demo</code> — no key, no network, no model required to see the tool-call shape.</p></article>
+</div>
+<div class="rule"></div>
+</section>
+
+<!-- ================= COMMANDS ================= -->
+<section id="commands">
+<span class="eyebrow reveal">Command reference</span>
+<h2 class="reveal">The essentials, at a glance.</h2>
+<p class="lede reveal">Run <code class="inline">freeagent6 --help</code> or <code class="inline">freeagent6 &lt;command&gt; --help</code> for the authoritative flags for your version.</p>
+<div class="table-wrap reveal"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>freeagent6 ask "&lt;task&gt;"</code></td><td>One-shot agent task in the current project</td></tr>
+<tr><td><code>freeagent6 chat --session &lt;name&gt;</code></td><td>Interactive session you can resume later</td></tr>
+<tr><td><code>freeagent6 review [--offline] [--strict]</code></td><td>Review your diff: offline checks plus AI review</td></tr>
+<tr><td><code>freeagent6 test</code></td><td>Detect and run this project's test suite</td></tr>
+<tr><td><code>freeagent6 explain &lt;file&gt;</code></td><td>Plain-language tour of a file, read-only</td></tr>
+<tr><td><code>freeagent6 ask --context 'src/*.py' "…"</code></td><td>Attach matching files as agent context</td></tr>
+<tr><td><code>freeagent6 init</code></td><td>Scaffold project config and an <code>AGENTS.md</code> instruction file</td></tr>
+<tr><td><code>freeagent6 commit-msg</code></td><td>Commit message from your staged diff, with an offline fallback</td></tr>
+<tr><td><code>freeagent6 doctor [--live] [--fix]</code></td><td>Which routes are ready, budget state, and exact fixes</td></tr>
+<tr><td><code>freeagent6 usage --days 7</code></td><td>Per-day usage dashboard with CSV export</td></tr>
+<tr><td><code>freeagent6 sessions export|import|prune</code></td><td>Portable session backup and housekeeping</td></tr>
+<tr><td><code>freeagent6 scan-secrets .</code></td><td>Scan for API keys, tokens, and <code>.env</code> files before committing</td></tr>
+<tr><td><code>freeagent6 demo</code></td><td>Offline mock demo — no key or network needed</td></tr>
+</tbody></table></div>
+<div class="rule"></div>
+</section>
+
+<!-- ================= PROVIDERS ================= -->
+<section id="providers">
+<span class="eyebrow reveal">Providers, honestly</span>
+<h2 class="reveal">What each route gives you — and what it costs you.</h2>
+<p class="lede reveal">Verified December 2026; free tiers churn, so re-check before depending on any number. Deliberately absent: providers whose free tiers have been retired. Building on dead free tiers is how $0 tools quietly stop being $0.</p>
+<div class="table-wrap reveal"><table>
+<thead><tr><th>Route</th><th>Cost</th><th>Allowance</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><td>Ollama (local)</td><td>Free</td><td>Unlimited, offline, no account</td><td>Your hardware; smaller models than frontier hosted ones</td></tr>
+<tr><td>Gemini (AI Studio)</td><td>Free tier</td><td>Flash / Flash-Lite with per-model daily caps</td><td>Free-tier content may be used to improve Google products</td></tr>
+<tr><td>Groq</td><td>Free plan</td><td>Roughly 10–30 req/min, daily token cap</td><td>Daily token cap usually binds first</td></tr>
+<tr><td>OpenRouter :free</td><td>Free</td><td>20 req/min, 50 req/day on free models</td><td>Free roster rotates; failed requests count</td></tr>
+<tr><td>Anthropic</td><td>Paid, opt-in</td><td>No free API tier</td><td>Only called with your key <em>and</em> a budget above $0</td></tr>
+</tbody></table></div>
+<p class="note reveal">Even at the most conservative reported caps, three free tiers plus unlimited local inference add up to hundreds of agent turns a day at $0, resetting daily. When every hosted route is capped, the tool says so plainly — and local inference keeps working. It never silently switches to a paid route.</p>
+<div class="rule"></div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install">
+<span class="eyebrow reveal">Quickstart</span>
+<h2 class="reveal">Running in about two minutes.</h2>
+<p class="lede reveal">You need Python 3.10 or newer. There is nothing else to install — no runtime dependencies, ever. The fastest start needs no accounts at all.</p>
+<div class="install-grid">
+<div class="reveal"><h3>1 · Install from source</h3>
+<div class="code" data-copy="git clone https://github.com/keshavstack/freeagent6.git
+cd freeagent6
+pip install -e ."><button class="copy" type="button">Copy</button><span class="cm"># clone and install — read install.sh first, it is short on purpose</span>
+<span class="p">$</span> git clone https://github.com/keshavstack/freeagent6.git
+<span class="p">$</span> cd freeagent6
+<span class="p">$</span> pip install -e .</div></div>
+<div class="reveal" style="--d:1"><h3>2 · Go fully offline, $0</h3>
+<div class="code" data-copy="ollama pull qwen3-coder
+freeagent6 doctor
+freeagent6 ask &quot;explain this repo&quot;"><button class="copy" type="button">Copy</button><span class="cm"># local model, no sign-up, no expiry</span>
+<span class="p">$</span> ollama pull qwen3-coder
+<span class="p">$</span> freeagent6 doctor
+<span class="p">$</span> freeagent6 ask "explain this repo"</div></div>
+<div class="reveal"><h3>3 · Add free tiers (optional)</h3>
+<div class="code" data-copy="export GEMINI_API_KEY=&quot;<your-key>&quot;
+export GROQ_API_KEY=&quot;<your-key>&quot;
+export OPENROUTER_API_KEY=&quot;<your-key>&quot;
+freeagent6 doctor --live"><button class="copy" type="button">Copy</button><span class="cm"># keys live in environment variables only — never in config files</span>
+<span class="p">$</span> export GEMINI_API_KEY="&lt;your-key&gt;"
+<span class="p">$</span> export GROQ_API_KEY="&lt;your-key&gt;"
+<span class="p">$</span> export OPENROUTER_API_KEY="&lt;your-key&gt;"
+<span class="p">$</span> freeagent6 doctor --live</div></div>
+<div class="reveal" style="--d:1"><h3>4 · Code</h3>
+<div class="code" data-copy="freeagent6 ask &quot;add input validation to app.py and run the tests&quot;
+freeagent6 review --strict
+freeagent6 usage --days 7"><button class="copy" type="button">Copy</button><span class="p">$</span> freeagent6 ask "add input validation to app.py
+    and run the tests"
+<span class="p">$</span> freeagent6 review --strict
+<span class="p">$</span> freeagent6 usage --days 7</div></div>
+</div>
+<p class="note reveal">Package-index publishing is wired with trusted publishing and will be announced in the repository when it goes live; until then, installing from source is the supported route. <code class="inline">freeagent6 setup</code> walks you through each legitimate free-tier sign-up.</p>
+<div class="rule"></div>
+</section>
+
+<!-- ================= BUILT IN PUBLIC ================= -->
+<section id="journey">
+<span class="eyebrow reveal">Built in public</span>
+<h2 class="reveal">Shipped, tested, and written down.</h2>
+<p class="lede reveal">Two updates a day, each one a bug fix or a tested improvement, each one recorded in the public changelog. This is the release history so far.</p>
+<div class="timeline" id="timeline">
+<div class="t-item reveal"><span class="ver">v0.4.0 · Current</span><h3>Review, test, explain, context</h3><p>The biggest update yet: diff review with deterministic offline checks, a test-runner that detects your stack, plain-language file explanations, attachable context globs, a per-day usage dashboard, session export/import/prune, and bounded retry with backoff on free routes. 140 tests, still standard-library only, still $0 by default.</p></div>
+<div class="t-item reveal"><span class="ver">v0.3.0</span><h3>Project scaffolding and stricter safety</h3><p><code class="inline">init</code> with <code class="inline">AGENTS.md</code> instructions, diff-based commit messages, streaming responses, usage CSV export, <code class="inline">doctor --fix</code>, strict config validation, atomic multi-file edits with rollback, and a 100+ test suite across Python 3.10–3.14.</p></div>
+<div class="t-item reveal"><span class="ver">v0.2.0</span><h3>Professionalisation</h3><p>Persistent sessions, diff preview with <code class="inline">--dry-run</code>, configuration profiles, shell completions, <code class="inline">--json</code> output, documentation, community health files, and full CI with lint, type checks, coverage, and secret scanning.</p></div>
+<div class="t-item reveal"><span class="ver">v0.1.0</span><h3>The $0 router</h3><p>The first release: agent CLI, free-first provider routing with automatic fallback, daily quota tracking, the hard $0-default budget guard, confirmation-gated tools in a project-root sandbox, and a secret scanner with a pre-commit hook.</p></div>
+</div>
+<p class="note reveal">Direction, not promises: more verified free-tier presets as they appear (and removal of dead ones), better small-model prompting for local inference, packaging polish, and — only if they can be done without breaking the $0 default or the zero-dependency rule — editor integrations.</p>
+<div class="rule"></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+<span class="eyebrow reveal">Questions</span>
+<h2 class="reveal">Straight answers.</h2>
+<div class="faq">
+<details class="reveal"><summary>Can it really stay at $0 long-term?</summary><p>Yes, with honest caveats. Local inference never expires and is unlimited; free tiers reset daily but their limits and rosters change, and hosted model quality varies. The budget guard means the failure mode is a slower or smaller model — never a surprise bill.</p></details>
+<details class="reveal"><summary>Does FreeAgent6 give me access to a paid model for free?</summary><p>No. It does not provide access to any paid service, bypass payment, abuse promotions, farm accounts, or use anyone else's keys. It is a coding-agent workflow powered by local models and legitimate free tiers you sign up for yourself, with an optional budget-capped paid route using your own key.</p></details>
+<details class="reveal"><summary>Why not just use a bigger, more mature agent?</summary><p>You absolutely can — established tools are more feature-rich, and the same free keys work in them. FreeAgent6's niche is narrower and specific: a guaranteed $0 default, built-in free-tier routing with quota tracking, a secret scanner, and a zero-dependency footprint. Or use both.</p></details>
+<details class="reveal"><summary>Will my API keys leak?</summary><p>Keys are read only from environment variables and are never written to disk or logs by the tool. The secret scanner, pre-commit hook, and CI scan block commits containing common key patterns or <code class="inline">.env</code> files. No tool makes leaks impossible — rotate any key you suspect is exposed.</p></details>
+<details class="reveal"><summary>What happens when every free route is rate-limited?</summary><p>The router falls back through the chain, skips routes whose daily quota is used up, and tells you plainly when everything is capped — with local inference still available if it is running. At the default $0 budget, paid providers are not called at all.</p></details>
+<details class="reveal"><summary>Does it phone home or track me?</summary><p>No telemetry. Usage records are a local file you can read or delete. Network traffic goes only to the providers you configured, and nowhere at all in offline or demo use. Free-tier providers have their own data policies, so read each provider's terms before sending sensitive code.</p></details>
+<details class="reveal"><summary>How can I contribute?</summary><p>Verified free-tier updates, small-model prompting improvements, tests, and documentation are especially welcome. Ground rules: Python 3.10+, standard library only, legitimate free tiers only, sources cited for limit changes, and never commit keys or personal data. Start with the contributing guide in the repository.</p></details>
+</div>
+<div class="rule"></div>
+</section>
+
+<!-- ================= CONNECT ================= -->
+<section id="connect">
+<span class="eyebrow reveal">Connect</span>
+<h2 class="reveal">Follow the build. Star the repo.</h2>
+<p class="lede reveal">Daily progress, release notes, and honest numbers — posted where developers actually look. If FreeAgent6 saves you money, a star helps other people find it; genuine usage by real developers is the only growth this project will ever pursue.</p>
+<div class="connect">
+<a class="card connect-card reveal" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">
+<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+<p class="tag">GitHub · Source, issues, releases</p>
+<span class="handle">keshavstack/freeagent6</span>
+<p>Read the code, open an issue, send a pull request, or just watch the twice-daily updates land.</p>
+<span class="arrow">Open the repository <i>→</i></span></a>
+<a class="card connect-card reveal" style="--d:1" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">
+<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg></div>
+<p class="tag">Instagram · Build log</p>
+<span class="handle">@keshavstack.dev</span>
+<p>Short, professional updates on every release — what shipped, what broke, and what it cost. Usually $0.</p>
+<span class="arrow">Follow the build <i>→</i></span></a>
 </div>
 </section>
 
-<footer id="links">
-<div class="links reveal">
-<a class="magnet" href="https://github.com/keshavstack" target="_blank" rel="noopener noreferrer">GitHub — @keshavstack</a>
-<a class="magnet" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">FreeAgent6 repo</a>
-<a class="magnet" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Instagram — @keshavstack.dev</a>
-<a class="magnet" href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">YouTube — CaffeinatedAnimator</a>
+<footer>
+<span>© 2026 Keshav · FreeAgent6 is MIT licensed and independent — not affiliated with or endorsed by any model provider.</span>
+<div class="links">
+<a href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="#top">Back to top ↑</a>
 </div>
-<p>Contact: via GitHub or Instagram above. This is a static site — no forms, no trackers, no cookies.</p>
-<p>© <span id="year">2026</span> Keshav · FreeAgent6 is MIT licensed.</p>
 </footer>
-</div>
+</main>
 
 <script>
 (function(){
 "use strict";
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var fine=window.matchMedia("(pointer: fine)").matches;
 
-/* year + copy */
-document.getElementById("year").textContent=new Date().getFullYear();
-document.querySelectorAll("[data-copy]").forEach(function(b){
-  b.addEventListener("click",function(){
-    var t=document.getElementById(b.dataset.copy).textContent;
-    if(navigator.clipboard)navigator.clipboard.writeText(t);
-    b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1600);
-  });
-});
+/* split-text hero */
+var name=document.getElementById("heroName");
+if(name&&!reduced){var text=name.textContent;name.textContent="";text.split("").forEach(function(ch,i){var s=document.createElement("span");s.className="ch";s.style.setProperty("--i",i);s.textContent=ch;name.appendChild(s);});}
+else if(name){name.innerHTML='<span class="ch">Keshav</span>';}
 
-/* Split Text hero */
-var nameEl=document.getElementById("split-name");
-if(nameEl&&!reduced){
-  var txt=nameEl.textContent;nameEl.textContent="";
-  txt.split("").forEach(function(c,i){
-    var s=document.createElement("span");s.className="ch";s.textContent=c;
-    s.style.animationDelay=(0.18+i*0.09)+"s, "+(1.4+i*0.12)+"s";
-    nameEl.appendChild(s);
-  });
-}else if(nameEl){
-  nameEl.innerHTML=nameEl.textContent.split("").map(function(c){return '<span class="ch">'+c+"</span>"}).join("");
+/* decrypted eyebrow */
+var eyebrow=document.getElementById("eyebrow");
+if(eyebrow&&!reduced){var target=eyebrow.textContent,chars="!<>-_\\/[]{}=+*^?#01",frame=0;
+var tick=function(){var out="";for(var i=0;i<target.length;i++){out+=i<frame/2?target[i]:(target[i]===" "?" ":chars[Math.floor(Math.random()*chars.length)]);}eyebrow.textContent=out;frame++;if(frame<=target.length*2)requestAnimationFrame(tick);else eyebrow.textContent=target;};
+setTimeout(tick,350);}
+
+/* rotating role */
+var roles=["free AI coding tools","open source, in public","local-first automation","a $0 coding agent"],ri=0,rot=document.getElementById("rotator");
+if(rot&&!reduced)setInterval(function(){ri=(ri+1)%roles.length;rot.innerHTML="";var s=document.createElement("span");s.textContent=roles[ri];rot.appendChild(s);},3200);
+
+/* marquee duplicate for seamless loop */
+var mq=document.getElementById("marquee");if(mq)mq.innerHTML+=mq.innerHTML;
+
+/* header, progress, timeline fill */
+var header=document.getElementById("header"),bar=document.getElementById("progress"),tl=document.getElementById("timeline");
+function onScroll(){var y=window.scrollY;header.classList.toggle("scrolled",y>24);
+var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(y/h)*100:0)+"%";
+if(tl){var r=tl.getBoundingClientRect();var p=Math.min(1,Math.max(0,(window.innerHeight*0.75-r.top)/r.height));tl.style.setProperty("--fill",(p*100)+"%");}}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* reveal + count-up */
+function count(el){var end=parseInt(el.getAttribute("data-count"),10)||0;if(reduced||end===0){el.textContent=end;return;}
+var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);var e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");
+en.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(en.target);}});},{threshold:0.16});
+document.querySelectorAll(".reveal,.step").forEach(function(el){io.observe(el);});
+
+/* spotlight tracking */
+if(fine){document.querySelectorAll(".card,.stat").forEach(function(el){el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();
+el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");});});
+
+/* magnetic buttons */
+document.querySelectorAll(".magnetic").forEach(function(el){
+el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();
+el.style.transform="translate("+((e.clientX-r.left-r.width/2)*0.16)+"px,"+((e.clientY-r.top-r.height/2)*0.28)+"px)";});
+el.addEventListener("pointerleave",function(){el.style.transform="";});});
+
+/* cursor glow + click spark */
+var glow=document.getElementById("glow"),gx=innerWidth/2,gy=innerHeight*0.3,tx=gx,ty=gy;
+window.addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+(function loop(){gx+=(tx-gx)*0.07;gy+=(ty-gy)*0.07;if(glow){glow.style.left=gx+"px";glow.style.top=gy+"px";}requestAnimationFrame(loop);})();
+if(!reduced)window.addEventListener("pointerdown",function(e){for(var i=0;i<10;i++){var s=document.createElement("span");s.className="spark";
+s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);
+var a=(i/10)*Math.PI*2,d=34+Math.random()*30;
+s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate("+(Math.cos(a)*d-3)+"px,"+(Math.sin(a)*d-3)+"px) scale(0)",opacity:0}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"}).onfinish=(function(el){return function(){el.remove();};})(s);}});
+
+/* terminal tilt */
+var term=document.getElementById("term");
+if(term&&fine&&!reduced){term.addEventListener("pointermove",function(e){var r=term.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+term.style.transform="rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";});
+term.addEventListener("pointerleave",function(){term.style.transform="";});}
 }
 
-/* Decrypted Text eyebrow */
-var eye=document.getElementById("eyebrow");
-if(eye&&!reduced){
-  var final=eye.textContent,glyphs="!<>-_\\/[]{}—=+*^?#01",frame=0;
-  var iv=setInterval(function(){
-    frame++;
-    eye.textContent=final.split("").map(function(c,i){
-      if(c===" "||c==="·")return c;
-      return i<frame/2?c:glyphs[Math.floor(Math.random()*glyphs.length)];
-    }).join("");
-    if(frame/2>=final.length){eye.textContent=final;clearInterval(iv)}
-  },34);
-}
+/* terminal typing */
+var body=document.getElementById("termBody");
+var lines=[
+["p","$ ","c","freeagent6 review"],
+["o","","o","  offline checks ............ "],
+["warn","","warn","2 findings"],
+["o","","o","  hard-coded credential pattern in config.py:14"],
+["o","","o","  new module ships without tests"],
+["p","$ ","c","freeagent6 test"],
+["ok","","ok","  140 passed · 0 failed"],
+["p","$ ","c","freeagent6 usage --days 7"],
+["acc","","acc","  requests 312 · tokens 1.9M · spent $0.00"],
+["p","$ ","c",""]];
+function render(upto,partial){var html="";for(var i=0;i<upto;i++){var L=lines[i];
+html+='<span class="'+L[0]+'">'+L[1]+'</span><span class="'+L[2]+'">'+L[3]+"</span>\n";}
+if(partial!==null){var C=lines[upto];html+='<span class="'+C[0]+'">'+C[1]+'</span><span class="'+C[2]+'">'+C[3].slice(0,partial)+'</span><span class="caret"></span>';}
+body.innerHTML=html;}
+if(body){if(reduced){render(lines.length,null);}
+else{var li=0,ci=0;var type=function(){if(li>=lines.length){setTimeout(function(){li=0;ci=0;type();},5200);return;}
+var full=lines[li][3];if(ci<=full.length){render(li,ci);ci++;setTimeout(type,li%2===0?34:12);}
+else{li++;ci=0;setTimeout(type,li%2===0?420:180);}};setTimeout(type,700);}}
 
-/* Rotating Text */
-var rot=document.getElementById("rotator");
-if(rot&&!reduced){
-  var items=rot.children,idx=0;
-  setInterval(function(){
-    var cur=items[idx];cur.classList.remove("on");cur.classList.add("off");
-    idx=(idx+1)%items.length;
-    var nxt=items[idx];nxt.classList.remove("off");void nxt.offsetWidth;nxt.classList.add("on");
-    setTimeout(function(){cur.classList.remove("off")},700);
-  },2600);
-}
-
-/* Marquee: duplicate track for seamless loop */
-var track=document.getElementById("marquee-track");
-if(track)track.innerHTML+=track.innerHTML;
-
-/* Scroll reveal + counters */
-function countUp(el){
-  var end=parseFloat(el.dataset.count),pre=el.dataset.prefix||"",suf=el.dataset.suffix||"";
-  if(reduced||end===0){el.textContent=pre+end+suf;return}
-  var t0=null,dur=1500;
-  function step(t){
-    if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
-    el.textContent=pre+Math.round(end*e)+suf;
-    if(p<1)requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(en){
-    if(en.isIntersecting){
-      en.target.classList.add("in");
-      en.target.querySelectorAll("[data-count]").forEach(countUp);
-      if(en.target.hasAttribute("data-count"))countUp(en.target);
-      io.unobserve(en.target);
-    }
-  });
-},{threshold:.18,rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
-
-/* Terminal typing */
-var termBody=document.getElementById("term-body");
-if(termBody&&!reduced){
-  var lines=Array.prototype.slice.call(termBody.querySelectorAll(".line"));
-  var full=lines.map(function(l){return l.innerHTML});
-  lines.forEach(function(l){l.innerHTML="";l.style.visibility="hidden"});
-  var li=0;
-  function typeLine(){
-    if(li>=lines.length){
-      var c=document.createElement("span");c.className="caret";lines[lines.length-1].appendChild(c);return;
-    }
-    var line=lines[li];line.style.visibility="visible";
-    /* commands type fast char-by-char via temp text; output lines pop in */
-    var isCmd=full[li].indexOf('class="p"')>-1;
-    if(!isCmd){line.innerHTML=full[li];li++;setTimeout(typeLine,340);return}
-    var plain=line.textContent; /* empty */
-    var tmp=document.createElement("div");tmp.innerHTML=full[li];plain=tmp.textContent;
-    var ci=0,caret=document.createElement("span");caret.className="caret";
-    line.appendChild(caret);
-    var tiv=setInterval(function(){
-      ci++;
-      line.textContent=plain.slice(0,ci);line.appendChild(caret);
-      if(ci>=plain.length){
-        clearInterval(tiv);line.innerHTML=full[li];li++;setTimeout(typeLine,420);
-      }
-    },42);
-  }
-  setTimeout(typeLine,650);
-}
-
-/* Spotlight cards + stats */
-if(fine){
-  document.querySelectorAll(".card,.stat").forEach(function(el){
-    el.addEventListener("pointermove",function(e){
-      var r=el.getBoundingClientRect();
-      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
-      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
-    });
-  });
-
-  /* Magnet buttons/links */
-  if(!reduced)document.querySelectorAll(".magnet").forEach(function(el){
-    el.addEventListener("pointermove",function(e){
-      var r=el.getBoundingClientRect();
-      var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-      el.style.transform="translate("+(x*.22)+"px,"+(y*.32)+"px)";
-    });
-    el.addEventListener("pointerleave",function(){
-      el.style.transition="transform .7s cubic-bezier(.22,1,.36,1)";
-      el.style.transform="";
-      setTimeout(function(){el.style.transition=""},720);
-    });
-  });
-
-  /* Tilted terminal */
-  var term=document.getElementById("terminal");
-  if(term&&!reduced){
-    term.addEventListener("pointermove",function(e){
-      var r=term.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      term.style.transform="rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-3px)";
-    });
-    term.addEventListener("pointerleave",function(){
-      term.style.transition="transform .8s cubic-bezier(.22,1,.36,1)";
-      term.style.transform="";
-      setTimeout(function(){term.style.transition=""},820);
-    });
-  }
-
-  /* Cursor glow (lerped) */
-  var glow=document.getElementById("glow"),gx=innerWidth/2,gy=200,tx=gx,ty=gy;
-  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;glow.style.opacity="1"},{passive:true});
-  (function loop(){
-    gx+=(tx-gx)*.07;gy+=(ty-gy)*.07;
-    glow.style.transform="translate("+gx+"px,"+gy+"px)";
-    requestAnimationFrame(loop);
-  })();
-
-  /* Click Spark */
-  if(!reduced)addEventListener("pointerdown",function(e){
-    for(var i=0;i<9;i++){
-      var s=document.createElement("span");s.className="spark";
-      s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
-      document.body.appendChild(s);
-      var ang=(i/9)*Math.PI*2+Math.random()*.5,dist=34+Math.random()*30;
-      s.animate([
-        {transform:"translate(0,0) rotate("+ang+"rad)",opacity:1},
-        {transform:"translate("+Math.cos(ang)*dist+"px,"+Math.sin(ang)*dist+"px) rotate("+ang+"rad)",opacity:0}
-      ],{duration:560+Math.random()*260,easing:"cubic-bezier(.22,1,.36,1)"}).onfinish=(function(el){return function(){el.remove()}})(s);
-    }
-  });
-}
-
-/* Scroll progress */
-var bar=document.getElementById("progress");
-function onScroll(){
-  var h=document.documentElement;
-  var p=h.scrollTop/Math.max(h.scrollHeight-h.clientHeight,1);
-  bar.style.width=(p*100)+"%";
-}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* copy buttons */
+document.querySelectorAll(".copy").forEach(function(btn){btn.addEventListener("click",function(){
+var text=btn.parentElement.getAttribute("data-copy")||"";
+function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy";},1800);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){btn.textContent="Select + copy";});}
+else{btn.textContent="Select + copy";}});});
 })();
 </script>
 </body>
