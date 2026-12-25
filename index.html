@@ -3,62 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keshav Singh — FreeAgent6, a free AI coding agent for $0</title>
-<meta name="description" content="Keshav Singh builds FreeAgent6, a free open-source AI coding agent CLI. Claude-class AI coding for $0 with local Ollama models and free tiers — a free Claude Code alternative.">
-<meta name="keywords" content="free AI coding agent, free Claude Code alternative, Ollama coding assistant, open source AI coding tool, FreeAgent6, Keshav Singh, keshavstack">
-<meta name="author" content="Keshav Singh">
+<title>Keshav — FreeAgent6, a free AI coding agent for $0</title>
+<meta name="description" content="Keshav builds FreeAgent6, a free open-source AI coding agent CLI. Claude-class AI coding for $0 with local Ollama models and free tiers — a free Claude Code alternative.">
+<meta name="keywords" content="free AI coding agent, free Claude Code alternative, Ollama coding assistant, open source AI coding tool, FreeAgent6, Keshav, keshavstack">
+<meta name="author" content="Keshav">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Keshav Singh — FreeAgent6, a free AI coding agent for $0">
+<meta property="og:title" content="Keshav — FreeAgent6, a free AI coding agent for $0">
 <meta property="og:description" content="Open-source AI coding agent CLI. Local models + free tiers, hard $0 budget guard, updates twice a day.">
-<meta property="og:url" content="https://keshavstack.github.io/">
-<meta property="og:image" content="https://keshavstack.github.io/assets/og.svg">
+<meta property="og:url" content="https://keshavstack.vercel.app/">
+<meta property="og:image" content="https://keshavstack.vercel.app/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://keshavstack.github.io/">
+<link rel="canonical" href="https://keshavstack.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23070b10'/%3E%3Ctext x='18' y='68' font-size='58' fill='white' font-family='monospace'%3E%26gt;%3C/text%3E%3Crect x='58' y='52' width='26' height='10' fill='%2322d3ee'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Keshav Singh","url":"https://keshavstack.github.io/","sameAs":["https://github.com/keshavstack","https://www.instagram.com/keshavstack.dev/","https://www.youtube.com/@caffeinatedAnimator"],"knowsAbout":["open source","AI coding agents","Python","local LLMs"],"mainEntityOfPage":"https://keshavstack.github.io/"}
+{"@context":"https://schema.org","@type":"Person","name":"Keshav","url":"https://keshavstack.vercel.app/","sameAs":["https://github.com/keshavstack","https://www.instagram.com/keshavstack.dev/","https://www.youtube.com/@caffeinatedAnimator"],"knowsAbout":["open source","AI coding agents","Python","local LLMs"],"mainEntityOfPage":"https://keshavstack.vercel.app/"}
 </script>
 <style>
-:root{--bg:#070b10;--card:#0d141c;--line:#1c2a38;--text:#f2f7fb;--muted:#9fb3c4;--accent:#22d3ee;--green:#3fb950}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+:root{
+  --bg:#060a0f;--card:rgba(13,20,28,.72);--line:rgba(120,180,220,.16);
+  --text:#f2f7fb;--muted:#9fb3c4;--accent:#22d3ee;--accent2:#818cf8;--accent3:#34d399;--green:#3fb950;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:rgba(34,211,238,.35)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Aurora background (React Bits: Aurora / Soft Aurora, reimplemented) ---------- */
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(34,211,238,.16),transparent 60%),
+  radial-gradient(900px 500px at -10% 20%,rgba(129,140,248,.14),transparent 60%),
+  var(--bg)}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(circle,rgba(34,211,238,.55),transparent 65%);top:-28vmax;left:-12vmax;animation:drift1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%);top:-20vmax;right:-18vmax;animation:drift2 28s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(circle,rgba(52,211,153,.32),transparent 65%);bottom:-38vmax;left:32vw;animation:drift1 34s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(9vmax,6vmax) scale(1.15) rotate(24deg)}}
+@keyframes drift2{to{transform:translate(-8vmax,9vmax) scale(.88) rotate(-20deg)}}
+/* dot grid + grain */
+.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:radial-gradient(rgba(160,210,240,.13) 1px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-3%,-2%)}80%{transform:translate(4%,4%)}}
+/* cursor glow (React Bits: Glow Cursor) */
+#glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle,rgba(34,211,238,.13),rgba(129,140,248,.06) 42%,transparent 68%);will-change:transform}
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 12px rgba(34,211,238,.7)}
+
+.wrap{max-width:1080px;margin:auto;padding:0 20px;position:relative}
+
+/* ---------- Nav (pill hover fill) ---------- */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap;animation:fadeDown .9s var(--ease) both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 .logo{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem}
-.logo b{color:var(--accent)}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--text)}
-.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-.eyebrow{color:var(--accent);font-family:ui-monospace,monospace;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:.2em 0}
-.lede{color:var(--muted);font-size:1.15rem;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text)}
-.btn.primary{background:var(--accent);color:#04222b;border-color:var(--accent)}
-.btn:hover{filter:brightness(1.1)}
-.term{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;overflow-x:auto;box-shadow:0 0 60px rgba(34,211,238,.12)}
-.term .bar{display:flex;gap:8px;margin-bottom:14px}.dot{width:12px;height:12px;border-radius:50%;background:#2a3b4d}.dot:first-child{background:#f78166}
-.term pre{margin:0;white-space:pre-wrap}.p{color:var(--accent)}.g{color:var(--green)}.m{color:var(--muted)}
-section{padding:44px 0}h2{font-size:1.8rem;margin:0 0 8px}.sub{color:var(--muted);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin-top:0}.card p{color:var(--muted)}
+.logo b{color:var(--accent);animation:blink 1.15s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;position:relative;overflow:hidden;transition:color .35s;z-index:1}
+nav .links a::before{content:"";position:absolute;inset:0;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35);border-radius:999px;transform:translateY(105%);transition:transform .45s var(--ease);z-index:-1}
+nav .links a:hover{color:var(--text)}nav .links a:hover::before{transform:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;margin:0;animation:fadeUp .9s .1s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* Split Text + Gradient/Shiny Text */
+h1{font-size:clamp(3.4rem,9vw,6.2rem);line-height:1.02;margin:.12em 0 .18em;letter-spacing:-.02em;font-weight:800}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(10px);
+  background:linear-gradient(110deg,#fff 15%,var(--accent) 42%,var(--accent2) 62%,#fff 88%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:chIn .95s var(--ease) forwards,shine 7s 1.4s ease-in-out infinite}
+@keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+/* Rotating Text */
+.rotator{display:flex;align-items:center;gap:.55em;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);margin:.1em 0 .4em;animation:fadeUp .9s .55s var(--ease) both}
+.rotator .slot{position:relative;display:inline-block;height:1.45em;overflow:hidden;vertical-align:bottom;min-width:11.5em}
+.rotator .slot span{position:absolute;left:0;top:0;white-space:nowrap;color:var(--text);font-weight:700;opacity:0;transform:translateY(110%) rotateX(-70deg);transform-origin:50% 100%;transition:transform .65s var(--ease),opacity .45s}
+.rotator .slot span.on{opacity:1;transform:none}
+.rotator .slot span.off{opacity:0;transform:translateY(-110%) rotateX(70deg)}
+.lede{color:var(--muted);font-size:1.15rem;max-width:34em;animation:fadeUp .9s .7s var(--ease) both}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;animation:fadeUp .9s .85s var(--ease) both}
+/* Magnet + Glare Hover + Star Border buttons */
+.btn{position:relative;display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:650;border:1px solid var(--line);color:var(--text);overflow:hidden;transition:box-shadow .4s,border-color .4s;will-change:transform;background:rgba(13,20,28,.55);backdrop-filter:blur(8px)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .65s var(--ease)}
+.btn:hover::after{left:130%}
+.btn:hover{border-color:rgba(34,211,238,.55);box-shadow:0 10px 34px rgba(34,211,238,.22)}
+.btn.primary{background:linear-gradient(120deg,var(--accent),#38bdf8);color:#04222b;border-color:transparent}
+.btn.primary::before{content:"";position:absolute;inset:-2px;border-radius:14px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--a,0deg),transparent 0 72%,#fff 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:orbit 3.4s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes orbit{to{--a:360deg}}
+
+/* ---------- Terminal (typing + tilt + border glow) ---------- */
+.term-wrap{perspective:1100px;animation:fadeUp 1s .5s var(--ease) both}
+.term{background:rgba(9,14,20,.86);border:1px solid var(--line);border-radius:16px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;overflow-x:auto;
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 70px rgba(34,211,238,.13);backdrop-filter:blur(10px);transition:box-shadow .45s;will-change:transform;position:relative}
+.term:hover{box-shadow:0 30px 84px rgba(0,0,0,.55),0 0 96px rgba(34,211,238,.24)}
+.term .bar{display:flex;gap:8px;margin-bottom:14px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#2a3b4d}.dot:first-child{background:#f78166}.dot:nth-child(2){background:#e3b341}.dot:nth-child(3){background:#3fb950}
+.term .title{margin-left:8px;color:var(--muted);font-size:.8rem}
+.term pre{margin:0;white-space:pre-wrap}
+.term .line{display:block;min-height:1.6em}
+.p{color:var(--accent)}.g{color:var(--green)}.m{color:var(--muted)}
+.caret{display:inline-block;width:.58em;height:1.05em;background:var(--accent);vertical-align:-.16em;margin-left:2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 10px rgba(34,211,238,.8)}
+.float-chip{position:absolute;right:-12px;top:-16px;background:rgba(13,20,28,.92);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- Marquee (Logo Loop) ---------- */
+.marquee{margin:26px 0 6px;padding:16px 0;border-block:1px solid var(--line);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:34px;padding-right:34px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;white-space:nowrap}
+.marquee b{color:var(--accent);font-weight:400}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- Sections / scroll reveal (Animated Content) ---------- */
+section{padding:52px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 8px;letter-spacing:-.015em}
+h2 .grad{background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:0;max-width:46em}
+.reveal{opacity:0;transform:translateY(34px);filter:blur(7px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.rule{height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);border-radius:2px;margin:14px 0 4px;transition:width 1.3s var(--ease)}
+.in .rule,.rule.in{width:min(340px,70%)}
+
+/* ---------- Spotlight / Magic Bento cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden;backdrop-filter:blur(8px);
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,238,.17),transparent 62%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;opacity:0;transition:opacity .45s;pointer-events:none;
+  background:radial-gradient(300px circle at var(--mx) var(--my),rgba(34,211,238,.85),transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.35);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card h3{margin:.1em 0 .45em;font-size:1.12rem}
+.card p{color:var(--muted);margin:0}
+.card .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:ui-monospace,monospace;font-weight:700;color:var(--accent);
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);margin-bottom:14px;transition:transform .5s var(--ease)}
+.card:hover .icon{transform:rotate(-8deg) scale(1.1)}
+code{background:#12202e;padding:2px 7px;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:#bae6fd}
+
+/* install bar */
+.install{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(9,14,20,.86);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;transition:border-color .4s,box-shadow .4s}
+.install:hover{border-color:rgba(34,211,238,.45);box-shadow:0 0 44px rgba(34,211,238,.14)}
+button.copy{background:linear-gradient(120deg,var(--accent),#38bdf8);border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;color:#04222b;transition:transform .3s var(--ease),box-shadow .3s}
+button.copy:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(34,211,238,.35)}
+button.copy:active{transform:scale(.96)}
+
+/* ---------- Stats (Count Up) ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;text-align:center}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.stat strong{font-size:1.9rem;display:block;color:var(--accent)}.stat span{color:var(--muted)}
-code{background:#12202e;padding:2px 7px;border-radius:6px;font-family:ui-monospace,monospace}
-.install{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:ui-monospace,monospace;overflow-x:auto}
-button.copy{background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;color:#04222b}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted)}
-footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.stat{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 18px;overflow:hidden;backdrop-filter:blur(8px);transition:transform .5s var(--ease),border-color .4s}
+.stat::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;background:radial-gradient(320px circle at var(--mx) var(--my),rgba(129,140,248,.2),transparent 62%)}
+.stat:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(129,140,248,.45)}
+.stat:hover::before{opacity:1}
+.stat strong{font-size:2.15rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.94rem}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted)}
+footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+footer .links a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 17px;background:rgba(13,20,28,.55);transition:transform .4s var(--ease),border-color .35s,box-shadow .4s}
+footer .links a:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);box-shadow:0 12px 28px rgba(34,211,238,.18)}
+
+/* click spark */
+.spark{position:fixed;z-index:80;width:7px;height:2px;border-radius:2px;background:var(--accent);pointer-events:none;box-shadow:0 0 8px rgba(34,211,238,.9)}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:34px;gap:30px}
+  .float-chip{right:8px}
+  .rotator .slot{min-width:0}
+  #glow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal,h1 .ch{opacity:1!important;transform:none!important;filter:none!important}
+  .marquee .track{animation:none;flex-wrap:wrap;width:auto}
+  .grain,#glow{display:none}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
 <div class="wrap">
 <nav aria-label="Main">
 <a class="logo" href="/">&gt; keshavstack<b>_</b></a>
@@ -71,70 +221,266 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
 
 <header class="hero">
 <div>
-<p class="eyebrow">Open-source developer · India</p>
-<h1>Keshav Singh</h1>
+<p class="eyebrow" id="eyebrow">Open-source developer · India</p>
+<h1 aria-label="Keshav"><span aria-hidden="true" id="split-name">Keshav</span></h1>
+<p class="rotator"><span>I build</span><span class="slot" id="rotator" aria-hidden="true">
+<span class="on">free AI coding tools</span><span>open source, in public</span><span>local-first automation</span><span>animated shorts</span>
+</span><span class="sr-only">free AI coding tools, open source in public, local-first automation, and animated shorts</span></p>
 <p class="lede">I build <strong>FreeAgent6</strong> — a free, open-source AI coding agent that runs in your terminal for <strong>$0</strong>, using local models and free tiers instead of a $20/month subscription.</p>
 <div class="cta">
-<a class="btn primary" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">★ Star FreeAgent6 on GitHub</a>
-<a class="btn" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Follow @keshavstack.dev</a>
+<a class="btn primary magnet" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">★ Star FreeAgent6 on GitHub</a>
+<a class="btn magnet" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Follow @keshavstack.dev</a>
 </div>
 </div>
-<div class="term" aria-label="FreeAgent6 terminal example">
-<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-<pre><span class="p">$</span> freeagent6 review
-<span class="g">✓</span> diff checked — no secrets, no debug code
-<span class="p">$</span> freeagent6 test
-<span class="g">✓</span> 140 passed
-<span class="p">$</span> freeagent6 usage
-<span class="m">total spent:</span> <span class="g">$0.00</span> <span class="m">(budget guard on)</span></pre>
+<div class="term-wrap">
+<div class="term" id="terminal" aria-label="FreeAgent6 terminal example">
+<span class="float-chip">$0.00 spent</span>
+<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">freeagent6 — terminal</span></div>
+<pre id="term-body"><span class="line"><span class="p">$</span> freeagent6 review</span><span class="line"><span class="g">✓</span> diff checked — no secrets, no debug code</span><span class="line"><span class="p">$</span> freeagent6 test</span><span class="line"><span class="g">✓</span> 140 passed</span><span class="line"><span class="p">$</span> freeagent6 usage</span><span class="line"><span class="m">total spent:</span> <span class="g">$0.00</span> <span class="m">(budget guard on)</span></span></pre>
+</div>
 </div>
 </header>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee-track">
+<span>Ollama <b>◆</b></span><span>Gemini free tier <b>◆</b></span><span>Groq <b>◆</b></span><span>OpenRouter <b>◆</b></span><span>Python 3.10+ <b>◆</b></span><span>Zero dependencies <b>◆</b></span><span>MIT licensed <b>◆</b></span><span>$0 budget guard <b>◆</b></span><span>Updates 2× daily <b>◆</b></span>
+</div></div>
+
 <section id="freeagent6">
-<h2>FreeAgent6 — Claude-class AI coding for $0</h2>
+<div class="reveal">
+<h2>FreeAgent6 — <span class="grad">Claude-class AI coding for $0</span></h2>
+<div class="rule"></div>
 <p class="sub">A free Claude Code alternative for developers who don't want another subscription. Zero runtime dependencies, MIT licensed, Python 3.10+.</p>
-<div class="grid">
-<article class="card"><h3>Local + free tiers</h3><p>Routes through local Ollama first, then Gemini, Groq and OpenRouter free tiers, with automatic fallback when a limit hits.</p></article>
-<article class="card"><h3>Hard $0 budget guard</h3><p>A daily quota tracker and budget guard make sure it can never quietly charge you.</p></article>
-<article class="card"><h3>Reviews its own work</h3><p><code>freeagent6 review</code> checks diffs for secrets and bugs; <code>freeagent6 test</code> runs your tests and explains failures.</p></article>
-<article class="card"><h3>Whole-project context</h3><p>Attach files and folders with <code>--context</code>, export and import sessions, track every cent of usage.</p></article>
 </div>
-<p style="margin-top:24px">Install from source:</p>
+<div class="grid">
+<article class="card reveal" style="--d:.05s"><div class="icon">&gt;_</div><h3>Local + free tiers</h3><p>Routes through local Ollama first, then Gemini, Groq and OpenRouter free tiers, with automatic fallback when a limit hits.</p></article>
+<article class="card reveal" style="--d:.15s"><div class="icon">$0</div><h3>Hard $0 budget guard</h3><p>A daily quota tracker and budget guard make sure it can never quietly charge you.</p></article>
+<article class="card reveal" style="--d:.25s"><div class="icon">✓</div><h3>Reviews its own work</h3><p><code>freeagent6 review</code> checks diffs for secrets and bugs; <code>freeagent6 test</code> runs your tests and explains failures.</p></article>
+<article class="card reveal" style="--d:.35s"><div class="icon">{ }</div><h3>Whole-project context</h3><p>Attach files and folders with <code>--context</code>, export and import sessions, track every cent of usage.</p></article>
+</div>
+<div class="reveal" style="--d:.15s">
+<p style="margin-top:28px">Install from source:</p>
 <div class="install"><span id="install-cmd">git clone https://github.com/keshavstack/freeagent6.git</span><button class="copy" type="button" data-copy="install-cmd">Copy</button></div>
+</div>
 </section>
 
 <section aria-label="Project stats">
 <div class="stats">
-<div class="stat"><strong>140</strong><span>automated tests passing</span></div>
-<div class="stat"><strong>2× daily</strong><span>updates, shipped in public</span></div>
-<div class="stat"><strong>$0</strong><span>default budget, enforced</span></div>
-<div class="stat"><strong>MIT</strong><span>open-source license</span></div>
+<div class="stat reveal" style="--d:.05s"><strong data-count="140">140</strong><span>automated tests passing</span></div>
+<div class="stat reveal" style="--d:.15s"><strong data-count="2" data-suffix="× daily">2× daily</strong><span>updates, shipped in public</span></div>
+<div class="stat reveal" style="--d:.25s"><strong data-count="0" data-prefix="$">$0</strong><span>default budget, enforced</span></div>
+<div class="stat reveal" style="--d:.35s"><strong>MIT</strong><span>open-source license</span></div>
 </div>
 </section>
 
 <section id="about">
-<h2>What I do</h2>
+<div class="reveal">
+<h2>What I <span class="grad">do</span></h2>
+<div class="rule"></div>
+</div>
 <div class="grid">
-<article class="card"><h3>Open source</h3><p>Building FreeAgent6 in public on GitHub — bug hunts, features and releases twice a day.</p></article>
-<article class="card"><h3>AI tools</h3><p>Practical, free-first AI developer tooling: local LLMs, free tiers, automation that respects your wallet.</p></article>
-<article class="card"><h3>Animated shorts</h3><p>Creator of the stickman zombie series on YouTube as <a href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">CaffeinatedAnimator</a>.</p></article>
+<article class="card reveal" style="--d:.05s"><div class="icon">◈</div><h3>Open source</h3><p>Building FreeAgent6 in public on GitHub — bug hunts, features and releases twice a day.</p></article>
+<article class="card reveal" style="--d:.15s"><div class="icon">⚡</div><h3>AI tools</h3><p>Practical, free-first AI developer tooling: local LLMs, free tiers, automation that respects your wallet.</p></article>
+<article class="card reveal" style="--d:.25s"><div class="icon">▶</div><h3>Animated shorts</h3><p>Creator of the stickman zombie series on YouTube as <a href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">CaffeinatedAnimator</a>.</p></article>
 </div>
 </section>
 
 <footer id="links">
-<div class="links">
-<a href="https://github.com/keshavstack" target="_blank" rel="noopener noreferrer">GitHub — @keshavstack</a>
-<a href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">FreeAgent6 repo</a>
-<a href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Instagram — @keshavstack.dev</a>
-<a href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">YouTube — CaffeinatedAnimator</a>
+<div class="links reveal">
+<a class="magnet" href="https://github.com/keshavstack" target="_blank" rel="noopener noreferrer">GitHub — @keshavstack</a>
+<a class="magnet" href="https://github.com/keshavstack/freeagent6" target="_blank" rel="noopener noreferrer">FreeAgent6 repo</a>
+<a class="magnet" href="https://www.instagram.com/keshavstack.dev/" target="_blank" rel="noopener noreferrer">Instagram — @keshavstack.dev</a>
+<a class="magnet" href="https://www.youtube.com/@caffeinatedAnimator" target="_blank" rel="noopener noreferrer">YouTube — CaffeinatedAnimator</a>
 </div>
 <p>Contact: via GitHub or Instagram above. This is a static site — no forms, no trackers, no cookies.</p>
-<p>© <span id="year">2026</span> Keshav Singh · FreeAgent6 is MIT licensed.</p>
+<p>© <span id="year">2026</span> Keshav · FreeAgent6 is MIT licensed.</p>
 </footer>
 </div>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})});
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* year + copy */
+document.getElementById("year").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t);
+    b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1600);
+  });
+});
+
+/* Split Text hero */
+var nameEl=document.getElementById("split-name");
+if(nameEl&&!reduced){
+  var txt=nameEl.textContent;nameEl.textContent="";
+  txt.split("").forEach(function(c,i){
+    var s=document.createElement("span");s.className="ch";s.textContent=c;
+    s.style.animationDelay=(0.18+i*0.09)+"s, "+(1.4+i*0.12)+"s";
+    nameEl.appendChild(s);
+  });
+}else if(nameEl){
+  nameEl.innerHTML=nameEl.textContent.split("").map(function(c){return '<span class="ch">'+c+"</span>"}).join("");
+}
+
+/* Decrypted Text eyebrow */
+var eye=document.getElementById("eyebrow");
+if(eye&&!reduced){
+  var final=eye.textContent,glyphs="!<>-_\\/[]{}—=+*^?#01",frame=0;
+  var iv=setInterval(function(){
+    frame++;
+    eye.textContent=final.split("").map(function(c,i){
+      if(c===" "||c==="·")return c;
+      return i<frame/2?c:glyphs[Math.floor(Math.random()*glyphs.length)];
+    }).join("");
+    if(frame/2>=final.length){eye.textContent=final;clearInterval(iv)}
+  },34);
+}
+
+/* Rotating Text */
+var rot=document.getElementById("rotator");
+if(rot&&!reduced){
+  var items=rot.children,idx=0;
+  setInterval(function(){
+    var cur=items[idx];cur.classList.remove("on");cur.classList.add("off");
+    idx=(idx+1)%items.length;
+    var nxt=items[idx];nxt.classList.remove("off");void nxt.offsetWidth;nxt.classList.add("on");
+    setTimeout(function(){cur.classList.remove("off")},700);
+  },2600);
+}
+
+/* Marquee: duplicate track for seamless loop */
+var track=document.getElementById("marquee-track");
+if(track)track.innerHTML+=track.innerHTML;
+
+/* Scroll reveal + counters */
+function countUp(el){
+  var end=parseFloat(el.dataset.count),pre=el.dataset.prefix||"",suf=el.dataset.suffix||"";
+  if(reduced||end===0){el.textContent=pre+end+suf;return}
+  var t0=null,dur=1500;
+  function step(t){
+    if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+    el.textContent=pre+Math.round(end*e)+suf;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      if(en.target.hasAttribute("data-count"))countUp(en.target);
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.18,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+/* Terminal typing */
+var termBody=document.getElementById("term-body");
+if(termBody&&!reduced){
+  var lines=Array.prototype.slice.call(termBody.querySelectorAll(".line"));
+  var full=lines.map(function(l){return l.innerHTML});
+  lines.forEach(function(l){l.innerHTML="";l.style.visibility="hidden"});
+  var li=0;
+  function typeLine(){
+    if(li>=lines.length){
+      var c=document.createElement("span");c.className="caret";lines[lines.length-1].appendChild(c);return;
+    }
+    var line=lines[li];line.style.visibility="visible";
+    /* commands type fast char-by-char via temp text; output lines pop in */
+    var isCmd=full[li].indexOf('class="p"')>-1;
+    if(!isCmd){line.innerHTML=full[li];li++;setTimeout(typeLine,340);return}
+    var plain=line.textContent; /* empty */
+    var tmp=document.createElement("div");tmp.innerHTML=full[li];plain=tmp.textContent;
+    var ci=0,caret=document.createElement("span");caret.className="caret";
+    line.appendChild(caret);
+    var tiv=setInterval(function(){
+      ci++;
+      line.textContent=plain.slice(0,ci);line.appendChild(caret);
+      if(ci>=plain.length){
+        clearInterval(tiv);line.innerHTML=full[li];li++;setTimeout(typeLine,420);
+      }
+    },42);
+  }
+  setTimeout(typeLine,650);
+}
+
+/* Spotlight cards + stats */
+if(fine){
+  document.querySelectorAll(".card,.stat").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    });
+  });
+
+  /* Magnet buttons/links */
+  if(!reduced)document.querySelectorAll(".magnet").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+      el.style.transform="translate("+(x*.22)+"px,"+(y*.32)+"px)";
+    });
+    el.addEventListener("pointerleave",function(){
+      el.style.transition="transform .7s cubic-bezier(.22,1,.36,1)";
+      el.style.transform="";
+      setTimeout(function(){el.style.transition=""},720);
+    });
+  });
+
+  /* Tilted terminal */
+  var term=document.getElementById("terminal");
+  if(term&&!reduced){
+    term.addEventListener("pointermove",function(e){
+      var r=term.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      term.style.transform="rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-3px)";
+    });
+    term.addEventListener("pointerleave",function(){
+      term.style.transition="transform .8s cubic-bezier(.22,1,.36,1)";
+      term.style.transform="";
+      setTimeout(function(){term.style.transition=""},820);
+    });
+  }
+
+  /* Cursor glow (lerped) */
+  var glow=document.getElementById("glow"),gx=innerWidth/2,gy=200,tx=gx,ty=gy;
+  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;glow.style.opacity="1"},{passive:true});
+  (function loop(){
+    gx+=(tx-gx)*.07;gy+=(ty-gy)*.07;
+    glow.style.transform="translate("+gx+"px,"+gy+"px)";
+    requestAnimationFrame(loop);
+  })();
+
+  /* Click Spark */
+  if(!reduced)addEventListener("pointerdown",function(e){
+    for(var i=0;i<9;i++){
+      var s=document.createElement("span");s.className="spark";
+      s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+      document.body.appendChild(s);
+      var ang=(i/9)*Math.PI*2+Math.random()*.5,dist=34+Math.random()*30;
+      s.animate([
+        {transform:"translate(0,0) rotate("+ang+"rad)",opacity:1},
+        {transform:"translate("+Math.cos(ang)*dist+"px,"+Math.sin(ang)*dist+"px) rotate("+ang+"rad)",opacity:0}
+      ],{duration:560+Math.random()*260,easing:"cubic-bezier(.22,1,.36,1)"}).onfinish=(function(el){return function(){el.remove()}})(s);
+    }
+  });
+}
+
+/* Scroll progress */
+var bar=document.getElementById("progress");
+function onScroll(){
+  var h=document.documentElement;
+  var p=h.scrollTop/Math.max(h.scrollHeight-h.clientHeight,1);
+  bar.style.width=(p*100)+"%";
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
 </script>
 </body>
 </html>
