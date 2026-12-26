@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keshav — FreeAgent6, an open-source AI coding agent for $0</title>
+<title>Keshav — Keshav — FreeAgent6, an open-source AI coding agent for $0</title>
 <meta name="description" content="Keshav builds FreeAgent6: an open-source AI coding agent that runs on local models and legitimate free tiers, with a hard $0 default budget guard.">
 <meta name="author" content="Keshav">
 <meta name="keywords" content="Keshav, FreeAgent6, free AI coding agent, open source coding assistant, Ollama coding assistant, local LLM agent">
@@ -136,15 +136,105 @@ footer .word:hover{color:var(--mint);-webkit-text-stroke-color:var(--mint)}
 .foot-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid #2c2b21;color:#a49d86;font-size:14.5px}
 .foot-row a{color:#ece6d4;text-decoration:none;font-weight:700}.foot-row a:hover{color:var(--mint)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.step{opacity:1}}
+
+/* ===== 3D layer v2 — vanilla techniques from React Bits / Motion Primitives /
+   Kokonut / Skiper / Dice / Tailark references. No external assets. ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--green),var(--mint),var(--amber));z-index:80}
+#gl3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.85;
+ -webkit-mask-image:radial-gradient(72% 78% at 72% 42%,#000 30%,transparent 78%);mask-image:radial-gradient(72% 78% at 72% 42%,#000 30%,transparent 78%)}
+@media(max-width:920px){#gl3d{opacity:.45;-webkit-mask-image:radial-gradient(80% 60% at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(80% 60% at 50% 30%,#000 20%,transparent 75%)}}
+.hero .wrap{z-index:2;perspective:1400px}
+.term{position:relative;transform-style:preserve-3d;will-change:transform}
+.term::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+ background:radial-gradient(460px circle at var(--mx,72%) var(--my,18%),rgba(47,208,140,.20),transparent 62%)}
+.term .chip{transform:translateZ(46px);display:inline-block}
+.term-head,.tabs,.term pre{transform:translateZ(24px)}
+.chip3d{position:absolute;z-index:3;font-family:var(--mono);font-weight:700;font-size:13px;padding:9px 15px;border-radius:999px;
+ background:rgba(251,248,239,.92);border:1px solid var(--line);box-shadow:0 18px 36px -14px rgba(26,25,19,.45);will-change:transform;pointer-events:none}
+.chip3d b{color:var(--green)}
+.chip-a{right:4%;top:16%}.chip-b{right:38%;bottom:9%}.chip-c{left:2%;bottom:16%}
+@media(max-width:1100px){.chip-b{display:none}}@media(max-width:760px){.chip3d{display:none}}
+.show3d{padding:clamp(64px,8vw,104px) 0 4px}
+.cards3d{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;perspective:1500px}
+.card3d{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;background:var(--card);
+ transform-style:preserve-3d;will-change:transform;box-shadow:0 26px 54px -30px rgba(26,25,19,.42)}
+.card3d.wide{grid-column:span 2}.card3d.dark3d{background:var(--dark);color:#ece6d4;border-color:var(--dark)}
+.card3d.dark3d p{color:#a49d86}.card3d.dark3d code{color:var(--mint)}
+.card3d::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(47,208,140,.18),transparent 62%)}
+.card3d::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:var(--glare,0);transition:opacity .35s;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.34) 48%,transparent 62%)}
+.card3d>*{position:relative;z-index:2}
+.card3d .layer{transform:translateZ(40px)}.card3d .layer2{transform:translateZ(64px)}
+.card3d code{font-family:var(--mono);font-weight:700;color:var(--green);font-size:14.5px}
+.card3d h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;line-height:1.12;margin:10px 0 8px}
+.card3d p{color:var(--ink2);font-size:15.5px}
+.card3d .big{font-size:clamp(48px,5vw,68px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:18px}
+.card3d .big small{font-size:16px;letter-spacing:0;color:var(--green);font-family:var(--mono)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:20px;transform:translateZ(52px)}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--mint),var(--green));min-height:8px}
+.bars i:nth-child(2n){background:linear-gradient(180deg,#f0bc62,var(--amber))}
+.mini{font-family:var(--mono);font-size:13px;line-height:1.9;margin-top:16px;background:rgba(20,19,14,.06);border:1px solid var(--line);border-radius:12px;padding:12px 15px;transform:translateZ(48px)}
+.dark3d .mini{background:rgba(236,230,212,.07);border-color:#2c2b21;color:#c9c2a8}
+.mini .g{color:var(--green);font-weight:700}.dark3d .mini .g{color:var(--mint)}
+.ring{width:92px;height:92px;margin-top:16px;transform:translateZ(56px)}
+@media(max-width:1020px){.cards3d{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cards3d{grid-template-columns:1fr}.card3d.wide{grid-column:span 1}}
+.cap-row{transform-style:preserve-3d}.cap-row code{transition:transform .35s var(--ease),box-shadow .35s}
+.cap-row:hover code{transform:translateZ(34px) translateY(-2px);box-shadow:0 14px 24px -12px rgba(26,25,19,.45)}
+.connect{perspective:1300px}.connect a{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.connect a::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(47,208,140,.22),transparent 62%)}
+.connect a>*{position:relative;transform:translateZ(36px)}.connect .arr{display:inline-block}
+.install-grid{perspective:1300px}.codebox{transform-style:preserve-3d;will-change:transform}
+.principles li{transition:transform .4s var(--ease),background .3s;border-radius:14px}
+.principles li:hover{transform:translateX(8px);background:var(--card)}
+.step{transform-origin:left center}.step.active{transform:scale(1.015)}
+.dock{position:fixed;top:auto;right:auto;width:max-content;max-width:94vw;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:7px;
+ border-radius:999px;background:rgba(20,19,14,.90);backdrop-filter:blur(16px);box-shadow:0 24px 48px -16px rgba(0,0,0,.55);border:1px solid rgba(236,230,212,.14)}
+.dock a{color:#ece6d4;text-decoration:none;font-family:var(--mono);font-size:13px;padding:9px 15px;border-radius:999px;will-change:transform;white-space:nowrap}
+.dock a:hover,.dock a:focus-visible{background:rgba(47,208,140,.24)}
+body{padding-bottom:76px}
+@media(max-width:640px){.dock a{padding:8px 10px;font-size:12px}.dock{gap:2px;max-width:94vw;overflow-x:auto}}
+.sec-head{will-change:transform}
+footer .word{display:inline-block;will-change:transform}
+@media(prefers-reduced-motion:reduce){#gl3d,.chip3d{display:none}.card3d,.term,.connect a,.codebox{transform:none!important}.dock a{transition:none}}
+@media(pointer:coarse){.card3d,.term,.connect a,.codebox{transform:none}}
+
+/* ===== v3 perfection layer ===== */
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .3s var(--ease)}.skip:focus{top:16px}
+html{scroll-padding-top:84px}body{text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;mix-blend-mode:multiply;background-image:radial-gradient(rgba(26,25,19,.055) .7px,transparent .8px);background-size:5px 5px}
+nav,main,footer,.marquee,.dock{position:relative}nav{position:fixed}main,footer,.marquee{z-index:2}.dock{position:fixed}
+h1{background:linear-gradient(100deg,var(--ink) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}h1 .dot{-webkit-text-fill-color:var(--green)}
+.kicker{display:flex;align-items:center;gap:12px}.kicker::before{content:"";width:34px;height:2px;background:currentColor;border-radius:2px;flex:none}
+.sec-head h2{text-wrap:balance}.lede,.sec-head p,.about-grid .sub{text-wrap:pretty}
+.btn{box-shadow:0 14px 28px -18px rgba(26,25,19,.55)}.btn.solid{box-shadow:0 18px 34px -16px rgba(13,122,75,.65)}
+.stat{padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(251,248,239,.72);backdrop-filter:blur(8px);transition:transform .35s var(--ease),border-color .3s}.stat:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--green)}
+.cards3d .card3d{transition:border-color .3s,box-shadow .45s}.card3d:hover{border-color:rgba(13,122,75,.55);box-shadow:0 42px 76px -34px rgba(13,122,75,.48)}
+.card3d:focus-within{outline:3px solid var(--amber);outline-offset:3px}
+.bars i{transform-origin:bottom;transform:scaleY(.12);transition:transform 1.1s var(--ease)}.card3d.in .bars i{transform:scaleY(1)}.bars i:nth-child(2){transition-delay:.07s}.bars i:nth-child(3){transition-delay:.14s}.bars i:nth-child(4){transition-delay:.21s}.bars i:nth-child(5){transition-delay:.28s}.bars i:nth-child(6){transition-delay:.35s}
+.reveal{transition-delay:var(--d,0s)}
+.cap-row{border-radius:16px}.cap-row:hover{box-shadow:0 20px 38px -28px rgba(26,25,19,.5)}
+details{transition:background .3s;border-radius:14px;padding-inline:10px}details:hover{background:var(--card)}details[open]{background:var(--card)}
+.tl div::before{transition:transform .35s var(--ease),background .3s}.tl div:hover::before{transform:scale(1.45);background:var(--mint)}
+.connect a:hover .arr{transform:translate(4px,-4px) rotate(8deg)}.connect .arr{transition:transform .35s var(--ease)}
+.dock a.active{background:var(--mint);color:var(--dark);font-weight:700}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;background:radial-gradient(circle,rgba(47,208,140,.13),transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+::scrollbar{width:11px}::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:#8a846e;border-radius:99px;border:3px solid var(--paper2)}
+.tablewrap{border:1px solid var(--line);border-radius:18px;background:rgba(251,248,239,.55)}th{position:sticky;top:0;background:var(--paper)}
+@media(max-width:760px){.hero{padding-bottom:72px}.stats{gap:10px}.stat{padding:10px 13px}.stat b{font-size:24px}.flowctl{display:none}section{padding:64px 0}.card3d{padding:23px}.dock{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media print{nav,.dock,#progress,#gl3d,#flow,.flowctl,.marquee{display:none!important}body{padding:0;background:#fff}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cursorGlow{display:none}.bars i{transform:none}}
 </style>
 </head>
-<body>
+<body><a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap">
 <a class="logo" href="#top" aria-label="Keshav home"><span class="logo-mark">&gt;<b>_</b></span>Keshav</a>
 <div class="navlinks"><a href="#about">About</a><a href="#freeagent6">FreeAgent6</a><a href="#how">How $0 works</a><a href="#install">Install</a><a href="https://github.com/keshavstack/freeagent6" rel="noopener noreferrer">GitHub ↗</a></div>
 </div></nav>
 <header class="hero" id="top">
-<canvas id="flow" aria-hidden="true"></canvas>
+<canvas id="flow" aria-hidden="true"></canvas><canvas id="gl3d" aria-hidden="true"></canvas><span class="chip3d chip-a" data-depth="26"><b>$0.00</b> spent</span><span class="chip3d chip-b" data-depth="-18"><b>209</b> tests</span><span class="chip3d chip-c" data-depth="14">MIT · open source</span>
 <div class="wrap">
 <div>
 <p class="kicker">Open source · Built in public · India</p>
@@ -156,7 +246,7 @@ footer .word:hover{color:var(--mint);-webkit-text-stroke-color:var(--mint)}
 <a class="btn ghost" href="https://www.instagram.com/keshavstack.dev/" rel="noopener noreferrer">@keshavstack.dev</a>
 </div>
 <div class="stats">
-<div class="stat"><b data-count="140">0</b><span>tests passing</span></div>
+<div class="stat"><b data-count="209">0</b><span>tests passing</span></div>
 <div class="stat"><b>$0</b><span>default budget</span></div>
 <div class="stat"><b data-count="5">0</b><span>model routes</span></div>
 <div class="stat"><b>2×</b><span>updates daily</span></div>
@@ -177,7 +267,32 @@ footer .word:hover{color:var(--mint);-webkit-text-stroke-color:var(--mint)}
 <div class="flowctl"><span id="seedLabel">seed 1407</span><button id="seedBtn" type="button">New seed</button><button id="pauseBtn" type="button" aria-pressed="false">Pause background</button></div>
 </header>
 <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
-<main>
+<main id="main" tabindex="-1">
+<section class="show3d" aria-label="FreeAgent6 in 3D"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Preview · 3D</p><h2>Move your cursor. <em>It has depth now.</em></h2>
+<p>Six real commands as layered 3D cards — tilt, glare and spotlight, reimplemented from modern UI-library techniques with zero external scripts.</p></div>
+<div class="cards3d">
+<article class="card3d wide dark3d reveal"><div class="layer"><code>freeagent6 check</code><h3>Secrets blocked before they ship</h3>
+<p>One pre-commit gate: leaked keys always fail, FIXME markers and oversized files warn with next-step advice. <code>--strict</code> for CI, <code>--json</code> for hooks.</p></div>
+<div class="mini"><span class="g">PASS</span> secrets · 0 found<br><span class="g">PASS</span> budget guard · $0.00</div>
+<div class="big layer2">$0<small> guard</small></div></article>
+<article class="card3d reveal"><div class="layer"><code>freeagent6 review</code><h3>Reviews its own code</h3>
+<p>Offline diff checks, then AI review, then tests explained.</p></div>
+<div class="big layer2">209</div><p class="layer">tests passing</p></article>
+<article class="card3d reveal"><div class="layer"><code>freeagent6 stats</code><h3>Know your repo</h3>
+<p>Languages, lines, largest files — a markdown table for your README.</p></div>
+<div class="bars" aria-hidden="true"><i style="height:92%"></i><i style="height:64%"></i><i style="height:78%"></i><i style="height:42%"></i><i style="height:56%"></i><i style="height:30%"></i></div></article>
+<article class="card3d reveal"><div class="layer"><code>freeagent6 todo</code><h3>Nothing forgotten</h3>
+<p>TODO / FIXME / HACK scanner, filterable by marker and owner, exportable as a checklist.</p></div>
+<div class="mini">FIXME · 2 &nbsp; TODO · 5<br><span class="g">--format markdown</span></div></article>
+<article class="card3d reveal"><div class="layer"><code>freeagent6 changelog</code><h3>Release notes, written</h3>
+<p>Grouped notes from git history — and it refuses to clobber hand-written ones.</p></div>
+<div class="big layer2">v0.5<small>.0</small></div></article>
+<article class="card3d wide reveal"><div class="layer"><code>freeagent6 usage --forecast</code><h3>Month-end spend, projected honestly</h3>
+<p>A straight-line estimate, labelled as one — with a warning if the pace would hit the budget guard. At the default budget the forecast is boring, on purpose.</p></div>
+<div class="big layer2">$0.0000</div></article>
+</div></div></section>
+
 <section id="about"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">About</p><h2>Good tools shouldn't need <em>a credit card.</em></h2></div>
 <div class="about-grid">
@@ -207,7 +322,7 @@ footer .word:hover{color:var(--mint);-webkit-text-stroke-color:var(--mint)}
 </div></div></section>
 
 <section id="freeagent6"><div class="wrap">
-<div class="sec-head reveal"><p class="kicker">FreeAgent6 · v0.4.0</p><h2>It reviews its <em>own work.</em></h2>
+<div class="sec-head reveal"><p class="kicker">FreeAgent6 · v0.5.0</p><h2>It reviews its <em>own work.</em></h2>
 <p>A confirmation-gated agent loop: it shows diffs before applying them, asks before shell commands, and rolls back multi-file edits atomically if anything fails.</p></div>
 <div class="cap reveal">
 <div class="cap-row"><span class="no">01</span><h3>Diff review</h3><p>Offline checks catch hard-coded credentials, debug output, TODO markers and untested code — then an AI review runs through the free router. <code>--strict</code> fails CI on errors.</p><code>freeagent6 review</code></div>
@@ -259,7 +374,7 @@ pip install -e .
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Built in public</p><h2>Shipped, <em>then shipped again.</em></h2></div>
 <div class="tl reveal">
-<div><b>v0.4.0</b><h3>It reviews its own work</h3><p>Diff review, test runner, attachable context, usage dashboard, explain, session portability, retry/backoff. 140 tests.</p></div>
+<div><b>v0.4.0</b><h3>It reviews its own work</h3><p>Diff review, test runner, attachable context, usage dashboard, explain, session portability, retry/backoff. 140 tests then.</p></div>
 <div><b>v0.3.0</b><h3>Detail release</h3><p>Project scaffolding with AGENTS.md, commit messages, streaming, atomic multi-file edits with rollback, strict config validation, CI on Python 3.10–3.14.</p></div>
 <div><b>v0.2.0</b><h3>Foundations</h3><p>Sessions, diff preview and dry-run, shell completions, JSON output, docs site, community health files.</p></div>
 <div><b>v0.1.0</b><h3>The $0 bet</h3><p>Free-first router, daily quota tracking, hard budget guard, confirmation-gated tools, secret scanner. MIT from day one.</p></div>
@@ -299,7 +414,7 @@ pip install -e .
 "use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* marquee */
-var words=["OLLAMA","GEMINI","GROQ","OPENROUTER :FREE","PYTHON 3.10+","MIT LICENSE","$0 DEFAULT","140 TESTS","NO TELEMETRY"];
+var words=["OLLAMA","GEMINI","GROQ","OPENROUTER :FREE","PYTHON 3.10+","MIT LICENSE","$0 DEFAULT","209 TESTS","NO TELEMETRY"];
 var seq=words.map(function(w){return "<span>"+w+"</span><i>✦</i>"}).join("");
 document.getElementById("mq").innerHTML=seq+seq;
 /* rotator */
@@ -314,7 +429,7 @@ document.querySelectorAll(".reveal,.stats").forEach(function(el){io.observe(el)}
 /* terminal demos (sample output, labelled) */
 var demos=[
 '<span class="d">$</span> freeagent6 review\n<span class="r">✗</span> hard-coded credential pattern  <span class="d">config.py:14</span>\n<span class="a">!</span> TODO left in changed code      <span class="d">app.py:88</span>\n<span class="a">!</span> changed code has no tests\n<span class="g">✓</span> AI review: validation looks correct\n<span class="d">route: ollama (local) · cost $0.00</span>',
-'<span class="d">$</span> freeagent6 test\n<span class="d">detected:</span> unittest\n<span class="g">✓</span> 140 passed · 0 failed · 3.2s\n<span class="d">route: local · cost $0.00</span>',
+'<span class="d">$</span> freeagent6 test\n<span class="d">detected:</span> unittest\n<span class="g">✓</span> 209 passed · 0 failed · 3.2s\n<span class="d">route: local · cost $0.00</span>',
 '<span class="d">$</span> freeagent6 usage --days 7\nmon  ██████░░░░  42 req   <span class="g">$0.00</span>\ntue  ██████████  67 req   <span class="g">$0.00</span>\nwed  ████░░░░░░  31 req   <span class="g">$0.00</span>\n<span class="d">budget guard: $0 · paid routes blocked</span>',
 '<span class="d">$</span> freeagent6 explain router.py\n<span class="g">router.py</span> decides where each request goes:\nlocal Ollama first, then free tiers in\norder, with fallback on rate limits.\n<span class="d">read-only · route: gemini free · $0.00</span>'];
 var out=document.getElementById("termOut"),tabs=[].slice.call(document.querySelectorAll(".tabs button")),di=0,timer=null;
@@ -401,6 +516,129 @@ var stepIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isI
  e.target.classList.add("active");target=+e.target.dataset.shape;
  document.getElementById("orbCap").textContent=caps[target]}})},{threshold:.55});
 document.querySelectorAll(".step").forEach(function(s){stepIO.observe(s)});
+})();
+</script>
+<div id="cursorGlow" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div><nav class="dock" aria-label="Quick links"><a href="#top">Home</a><a href="#about">About</a><a href="#install">Install</a><a href="https://github.com/keshavstack/freeagent6" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/keshavstack.dev/" rel="noopener noreferrer">Instagram</a></nav>
+
+<script>
+(function(){"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=matchMedia("(pointer: fine)").matches;
+/* spring tilt + spotlight + glare (Motion Primitives / Kokonut technique) */
+function tilt(el,max,lift){
+ if(reduced||!fine)return;
+ var tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
+ function loop(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;
+  el.style.transform="rotateX("+cy.toFixed(2)+"deg) rotateY("+cx.toFixed(2)+"deg) translateY("+(-lift*Math.min(1,Math.abs(cx)+Math.abs(cy)))+"px)";
+  if(inside||Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(loop);else{raf=0;el.style.transform="";}}
+ el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;inside=true;
+  el.style.setProperty("--mx",(x*100)+"%");el.style.setProperty("--my",(y*100)+"%");
+  el.style.setProperty("--glare","1");tx=(x-.5)*max;ty=(.5-y)*max;if(!raf)raf=requestAnimationFrame(loop);});
+ el.addEventListener("pointerleave",function(){inside=false;tx=0;ty=0;el.style.setProperty("--glare","0");if(!raf)raf=requestAnimationFrame(loop);});
+}
+document.querySelectorAll(".card3d").forEach(function(el){tilt(el,11,5);});
+document.querySelectorAll(".connect a").forEach(function(el){tilt(el,6,4);});
+var term=document.querySelector(".term");if(term)tilt(term,7,4);
+document.querySelectorAll(".codebox").forEach(function(el){tilt(el,4,2);});
+/* magnetic buttons */
+if(fine&&!reduced)document.querySelectorAll(".btn").forEach(function(b){
+ b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();
+  b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.14)+"px,"+((e.clientY-r.top-r.height/2)*.22-3)+"px)";});
+ b.addEventListener("pointerleave",function(){b.style.transform="";});});
+/* hero chip parallax */
+var hero=document.querySelector(".hero"),chips=[].slice.call(document.querySelectorAll(".chip3d"));
+if(hero&&fine&&!reduced){var hx=0,hy=0,tx2=0,ty2=0,cr=0;
+ function cloop(){hx+=(tx2-hx)*.07;hy+=(ty2-hy)*.07;
+  chips.forEach(function(c){var d=+c.dataset.depth;c.style.transform="translate3d("+(hx*d)+"px,"+(hy*d+Math.sin(Date.now()*.0012+d)*4)+"px,0)";});
+  cr=requestAnimationFrame(cloop);}
+ hero.addEventListener("pointermove",function(e){tx2=e.clientX/innerWidth-.5;ty2=e.clientY/innerHeight-.5;});
+ new IntersectionObserver(function(en){if(en[0].isIntersecting&&!cr)cloop();else{cancelAnimationFrame(cr);cr=0;}}).observe(hero);}
+/* dock magnification (React Bits technique) */
+var dock=document.querySelector(".dock");
+if(dock&&fine&&!reduced){var links=[].slice.call(dock.querySelectorAll("a"));
+ dock.addEventListener("pointermove",function(e){links.forEach(function(a){var r=a.getBoundingClientRect();
+  var d=Math.abs(e.clientX-(r.left+r.width/2));var sc=1+Math.max(0,1-d/110)*.22;
+  a.style.transform="translateY("+(-(sc-1)*26)+"px) scale("+sc+")";});});
+ dock.addEventListener("pointerleave",function(){links.forEach(function(a){a.style.transform="";});});}
+/* scroll progress + gentle heading parallax (no reveal conflict) */
+var prog=document.getElementById("progress"),heads=[].slice.call(document.querySelectorAll(".sec-head"));
+var word=document.querySelector("footer .word"),ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){
+ var h=document.documentElement,max=h.scrollHeight-innerHeight;
+ if(prog)prog.style.transform="scaleX("+(max>0?scrollY/max:0)+")";
+ if(!reduced){heads.forEach(function(el){if(!el.classList.contains("in"))return;var r=el.getBoundingClientRect();
+   if(r.bottom>0&&r.top<innerHeight)el.style.transform="translateY("+(((r.top-innerHeight/2)/innerHeight)*10).toFixed(1)+"px)";});
+  if(word){var wr=word.getBoundingClientRect();if(wr.top<innerHeight)
+   word.style.transform="translateX("+(((wr.top-innerHeight)/innerHeight)*36).toFixed(1)+"px)";}}
+ ticking=false;});}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* WebGL hero sphere + rings, aspect-correct, seeded, right-offset */
+var cv=document.getElementById("gl3d");if(!hero||!cv||reduced){if(cv)cv.remove();return;}
+var gl=cv.getContext("webgl",{alpha:true,antialias:true});if(!gl){cv.remove();return;}
+cv.addEventListener("webglcontextlost",function(e){e.preventDefault();cv.remove();});
+var vs="attribute vec3 p;attribute float s;uniform float t;uniform vec2 m;uniform float asp;uniform float dpr;varying float v;"+
+"void main(){float c=cos(t),sn=sin(t);vec3 q=vec3(p.x*c-p.z*sn,p.y,p.x*sn+p.z*c);"+
+"float c2=cos(.42+m.y),s2=sin(.42+m.y);q=vec3(q.x,q.y*c2-q.z*s2,q.y*s2+q.z*c2);"+
+"q.x+=m.x*.22;float d=2.7-q.z;vec2 pos=vec2(q.x/d*1.02,q.y/d*1.02);pos.x/=asp;pos.x+=asp>1.05?.34:0.;"+
+"gl_Position=vec4(pos,q.z*.1,1.);gl_PointSize=s*dpr*(2.1/d);v=q.z;}",
+fs="precision mediump float;varying float v;void main(){vec2 u=gl_PointCoord-.5;float d=dot(u,u);if(d>.25)discard;"+
+"float a=smoothstep(.25,.05,d);vec3 col=mix(vec3(.05,.48,.29),vec3(.87,.58,.15),smoothstep(-1.,1.,v));"+
+"gl_FragColor=vec4(col,a*(.34+.34*smoothstep(-1.,1.,v)));}";
+function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return;}gl.useProgram(pr);
+var seed=1407;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+var pts=[],N=innerWidth<760?650:1500,i,th,ph;
+for(i=0;i<N;i++){th=Math.acos(2*rnd()-1);ph=rnd()*6.2832;var R=.92;
+ pts.push(R*Math.sin(th)*Math.cos(ph),R*Math.cos(th)*.84,R*Math.sin(th)*Math.sin(ph),1.6+rnd()*2.6);}
+for(i=0;i<N/2;i++){var a=rnd()*6.2832;pts.push(Math.cos(a)*1.32,Math.sin(a)*.30,Math.sin(a)*1.32,1.2+rnd()*2.0);}
+for(i=0;i<N/3;i++){var a2=rnd()*6.2832;pts.push(Math.cos(a2)*1.52,Math.sin(a2)*.52,Math.sin(a2)*.9,1.0+rnd()*1.6);}
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);
+var lp=gl.getAttribLocation(pr,"p"),ls=gl.getAttribLocation(pr,"s");
+gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,16,0);
+gl.enableVertexAttribArray(ls);gl.vertexAttribPointer(ls,1,gl.FLOAT,false,16,12);
+var ut=gl.getUniformLocation(pr,"t"),um=gl.getUniformLocation(pr,"m"),
+    ua=gl.getUniformLocation(pr,"asp"),ud=gl.getUniformLocation(pr,"dpr");
+var mx=0,my=0,tmx=0,tmy=0,visible=true,dpr=1;
+hero.addEventListener("pointermove",function(e){tmx=(e.clientX/innerWidth-.5)*2;tmy=(e.clientY/innerHeight-.5)*.55;});
+new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(hero);
+function resize(){dpr=Math.min(devicePixelRatio||1,1.75);
+ cv.width=Math.max(1,hero.clientWidth*dpr);cv.height=Math.max(1,hero.clientHeight*dpr);
+ gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(ua,cv.width/cv.height);gl.uniform1f(ud,dpr);}
+resize();addEventListener("resize",resize);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+(function loop(now){requestAnimationFrame(loop);if(!visible||document.hidden)return;
+ mx+=(tmx-mx)*.045;my+=(tmy-my)*.045;
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform1f(ut,now*.00014);gl.uniform2f(um,mx,my);
+ gl.drawArrays(gl.POINTS,0,pts.length/4);})(0);
+})();
+</script>
+
+<script>
+(function(){"use strict";var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer: fine)").matches;
+/* stagger reveals */
+document.querySelectorAll(".cards3d .card3d,.cap-row,.principles li").forEach(function(el,i){el.style.setProperty("--d",((i%6)*.07)+"s")});
+/* dock active section */
+var map={top:"Home",about:"About",install:"Install"};
+var links=[].slice.call(document.querySelectorAll(".dock a"));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.textContent===map[e.target.id])})}})},{rootMargin:"-40% 0px -55% 0px"});
+["top","about","install"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+/* cursor glow, rAF-throttled */
+var glow=document.getElementById("cursorGlow");
+if(glow&&fine&&!reduced){var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy,raf=0;
+ addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;glow.style.opacity="1";if(!raf)loop()},{passive:true});
+ function loop(){gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;glow.style.transform="translate("+(gx-260)+"px,"+(gy-260)+"px)";raf=(Math.abs(tx-gx)>.5||Math.abs(ty-gy)>.5)?requestAnimationFrame(loop):0}}
+/* keyboard tabs */
+var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+tabs.forEach(function(b,i){b.tabIndex=b.getAttribute("aria-selected")==="true"?0:-1;
+ b.addEventListener("keydown",function(e){var n=null;if(e.key==="ArrowRight")n=(i+1)%tabs.length;if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;if(n!==null){tabs[n].focus();tabs[n].click()}})});
+/* copy feedback a11y */
+document.querySelectorAll(".copy").forEach(function(b){b.setAttribute("aria-live","polite")});
+/* pause heavy canvases when tab hidden */
+document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tab-hidden",document.hidden)});
 })();
 </script>
 </body>
