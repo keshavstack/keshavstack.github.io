@@ -304,27 +304,77 @@ footer .word span:hover{color:var(--mint);transform:translateY(-.07em) rotate(-2
 @media(prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .role,.hero .lede,.hero .cta,.hero .stats,.hero .term,h2 .w,tbody tr,.tl>div{opacity:1!important;transform:none!important;filter:none!important}.spark,.card3d .beam{display:none}}
 h2 em .w{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ===== v5 intro overlay + interactive 3D model lab ===== */
-#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(90% 90% at 72% 18%,#22301f 0%,var(--dark) 52%,#0c0b07 100%);color:#ece6d4;display:grid;place-items:center;cursor:pointer;overflow:hidden;animation:introAuto .9s var(--ease) 7s forwards}
-#intro.done{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.04);transition:opacity .65s var(--ease),transform .65s var(--ease),visibility .65s}
-@keyframes introAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.intro-card{position:relative;z-index:2;width:min(760px,92vw);padding:clamp(26px,5vw,52px);border:1px solid rgba(236,230,212,.16);border-radius:26px;background:rgba(20,19,14,.72);backdrop-filter:blur(14px);box-shadow:0 50px 110px -40px rgba(0,0,0,.85)}
-.intro-kick{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700}
-.intro-card h2{font-size:clamp(42px,8vw,78px);margin:12px 0 8px;color:#f4efe3}
-.intro-card h2 em{color:var(--mint)}
-.intro-lines{font-family:var(--mono);font-size:clamp(13.5px,2.2vw,16px);line-height:2.05;color:#c9c2a8;margin-top:16px}
-.intro-lines p{opacity:0;transform:translateY(10px);animation:introLine .65s var(--ease) forwards}
-.intro-lines p:nth-child(1){animation-delay:.35s}.intro-lines p:nth-child(2){animation-delay:1.05s}.intro-lines p:nth-child(3){animation-delay:1.75s}.intro-lines p:nth-child(4){animation-delay:2.45s}
-@keyframes introLine{to{opacity:1;transform:none}}
-.intro-lines .g{color:var(--mint);font-weight:700}.intro-lines .a{color:var(--amber)}
-.intro-bar{height:4px;border-radius:99px;background:rgba(236,230,212,.14);overflow:hidden;margin:24px 0 18px}
-.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mint),var(--amber));animation:introFill 4.6s linear forwards}
+/* ===== v6 intro: 10s GitHub edit (Universe-style black stage, monumental type) ===== */
+#intro{position:fixed;inset:0;z-index:200;background:#0a0d0a;color:#f4efe3;cursor:pointer;overflow:hidden;font-family:var(--sans)}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.07);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s,visibility .7s}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.fx-vig{position:absolute;inset:0;background:radial-gradient(85% 75% at 50% 42%,transparent 40%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.fx-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);mix-blend-mode:overlay;pointer-events:none}
+.fx-sweep{position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;background:linear-gradient(100deg,transparent,rgba(47,208,140,.13),rgba(244,239,227,.08),transparent);transform:skewX(-14deg);animation:sweep 2.2s var(--ease) 4.25s forwards;pointer-events:none}
+@keyframes sweep{to{left:115%}}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 6vw;opacity:0;visibility:hidden;text-align:center}
+.sc1{animation:scene 2.05s linear 0s forwards}.sc2{animation:scene 2.25s linear 2s forwards}
+.sc3{animation:scene 2.45s linear 4.2s forwards}.sc4{animation:scene 2.05s linear 6.6s forwards}
+.sc5{animation:sceneIn 1.5s var(--ease) 8.6s forwards}
+@keyframes scene{0%{opacity:0;visibility:visible;transform:scale(1.045)}7%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(.995)}100%{opacity:0;visibility:hidden;transform:scale(.97);filter:blur(5px)}}
+@keyframes sceneIn{0%{opacity:0;visibility:visible;transform:scale(.94)}100%{opacity:1;visibility:visible;transform:scale(1)}}
+.mask{overflow:hidden;display:block}.mask>span{display:block;transform:translateY(112%)}
+.sc2 .mask>span{animation:rise .85s var(--ease) 2.12s forwards}
+.sc2 .mask:nth-child(2)>span{animation-delay:2.3s}
+.sc3 .mask>span{animation:rise .85s var(--ease) 4.32s forwards}
+.sc5 .mask>span{animation:rise .9s var(--ease) 8.78s forwards}
+@keyframes rise{to{transform:none}}
+.type-line{font-family:var(--mono);font-size:clamp(19px,4.4vw,42px);font-weight:700;letter-spacing:-.01em}
+.type-line .dollar{color:var(--mint)}
+.type-cur{display:inline-block;width:.58em;height:1.05em;background:var(--mint);vertical-align:-.16em;margin-left:5px;animation:blink .72s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sc-sub{font-family:var(--mono);font-size:clamp(12px,1.7vw,15px);letter-spacing:.22em;text-transform:uppercase;color:#9db8a4;margin-top:26px;opacity:0;animation:fadeUp .7s var(--ease) 1.25s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mega{font-size:clamp(64px,15vw,208px);line-height:.88;font-weight:800;letter-spacing:-.05em;text-transform:uppercase}
+.mega .mint{color:var(--mint)}
+.mega2{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.02em;font-size:clamp(34px,6.4vw,84px);color:#d8d2bd;font-weight:400}
+.glitch{animation:glitch .34s steps(2) 2.55s 2}
+@keyframes glitch{0%{text-shadow:none}30%{text-shadow:4px 0 rgba(47,208,140,.75),-4px 0 rgba(221,148,38,.75);transform:translateX(2px)}65%{text-shadow:-3px 0 rgba(47,208,140,.6),3px 0 rgba(221,148,38,.6);transform:translateX(-2px)}100%{text-shadow:none}}
+.graph{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;width:min(760px,88vw);margin:34px auto 0}
+.graph i{aspect-ratio:1;border-radius:2.5px;background:#1c2a1e;opacity:0;transform:scale(.3)}
+.graph i.on{animation:tile .5s var(--ease) forwards}
+@keyframes tile{to{opacity:1;transform:scale(1)}}
+.graph i.l1{background:#14532d}.graph i.l2{background:#0d7a4b}.graph i.l3{background:#2fd08c}.graph i.l4{background:#9ff0c6}
+.term-card{margin:30px auto 0;width:min(680px,90vw);text-align:left;background:rgba(16,20,16,.88);border:1px solid rgba(47,208,140,.28);border-radius:16px;padding:20px 24px;font-family:var(--mono);font-size:clamp(13px,2vw,16.5px);line-height:2;box-shadow:0 44px 90px -34px rgba(0,0,0,.9);opacity:0;transform:translateY(34px) rotate(-1deg);animation:cardIn .8s var(--ease) 4.85s forwards}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.term-card .g{color:var(--mint);font-weight:700}.term-card .a{color:var(--amber)}.term-card .d{color:#8fa393}
+.routes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.routes span{font-family:var(--mono);font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid rgba(244,239,227,.3);opacity:0;transform:translateY(18px) scale(.9)}
+.routes span:nth-child(1){animation:chip .55s var(--ease) 5.45s forwards}.routes span:nth-child(2){animation:chip .55s var(--ease) 5.62s forwards}
+.routes span:nth-child(3){animation:chip .55s var(--ease) 5.79s forwards}.routes span:nth-child(4){animation:chip .55s var(--ease) 5.96s forwards}
+.routes span b{color:var(--mint)}
+@keyframes chip{to{opacity:1;transform:none}}
+.stat-row{display:flex;gap:clamp(22px,6vw,84px);justify-content:center;flex-wrap:wrap;align-items:flex-end}
+.stat-row .st{opacity:0;transform:translateY(30px)}
+.stat-row .st:nth-child(1){animation:fadeUp .7s var(--ease) 6.78s forwards}.stat-row .st:nth-child(2){animation:fadeUp .7s var(--ease) 6.96s forwards}
+.stat-row .st:nth-child(3){animation:fadeUp .7s var(--ease) 7.14s forwards}.stat-row .st:nth-child(4){animation:fadeUp .7s var(--ease) 7.32s forwards}
+.stat-row b{display:block;font-size:clamp(46px,9vw,118px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.stat-row b.mint{color:var(--mint)}.stat-row b.amber{color:var(--amber)}
+.stat-row small{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#9db8a4}
+.lock-mark{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;background:#f4efe3;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-8deg);animation:mark .8s var(--ease) 8.68s forwards;box-shadow:0 30px 70px -22px rgba(47,208,140,.55)}
+@keyframes mark{to{opacity:1;transform:none}}
+.lock-mark svg{width:52px;height:52px}
+.sc5 .mega{font-size:clamp(44px,9vw,118px);text-transform:none}
+.handles{font-family:var(--mono);font-size:clamp(13px,2.2vw,17px);color:#b9c8ba;margin-top:24px;opacity:0;animation:fadeUp .7s var(--ease) 9.25s forwards}
+.handles b{color:var(--mint)}
+.hud{position:absolute;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,44px);font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fa393}
+.hud.top{top:0}.hud.bot{bottom:0;text-transform:none;letter-spacing:.02em;font-size:13px}
+.hud .rec{color:var(--mint);font-weight:700}
+.hud-btns{display:flex;gap:10px}
+.hud button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:10px 18px;border:1px solid rgba(244,239,227,.35);background:rgba(10,13,10,.55);color:#f4efe3;backdrop-filter:blur(8px);transition:transform .25s,background .25s}
+.hud button:hover{transform:translateY(-2px);background:rgba(47,208,140,.22)}
+.hud button.enter{background:var(--mint);color:#0a0d0a;border-color:var(--mint)}
+.intro-prog{position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(244,239,227,.12);z-index:6}
+.intro-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mint),var(--amber));animation:introFill 10s linear forwards}
 @keyframes introFill{to{width:100%}}
-.intro-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:#a49d86}
-.intro-skip{font:inherit;font-weight:700;color:var(--dark);background:var(--mint);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;transition:transform .3s var(--ease)}
-.intro-skip:hover{transform:translateY(-2px) scale(1.03)}
 body.intro-lock{overflow:hidden}
+@media(max-width:620px){.hud .hide-s{display:none}.graph{gap:2.5px}.term-card{line-height:1.85}}
+@media(prefers-reduced-motion:reduce){.scene{animation:none!important}.sc5{opacity:1;visibility:visible}.mask>span{transform:none}.lock-mark,.handles{opacity:1;transform:none}.intro-prog i{animation:none;width:100%}}
 .lab{padding:clamp(64px,8vw,104px) 0 4px}
 .lab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;perspective:1500px}
 .model{position:relative;text-align:left;font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:24px;padding:20px;background:linear-gradient(165deg,var(--card),var(--paper2));cursor:grab;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,box-shadow .45s,transform .45s var(--ease);touch-action:pan-y}
@@ -346,24 +396,29 @@ body.intro-lock{overflow:hidden}
 @keyframes labPop{0%{transform:scale(.985)}55%{transform:scale(1.008)}100%{transform:scale(1)}}
 @media(max-width:1020px){.lab-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.lab-grid{grid-template-columns:1fr}.lab-detail{grid-template-columns:1fr}.model canvas{aspect-ratio:16/10}}
-@media(prefers-reduced-motion:reduce){#intro{animation:none}.intro-lines p{opacity:1;transform:none;animation:none}.intro-bar i{animation:none;width:100%}.model:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.model:hover{transform:none}}
 </style>
 <noscript><style>#intro{display:none}.hero .kicker,.hero h1,.hero .role,.hero .lede,.hero .cta,.hero .stats,.hero .term,h2 .w,tbody tr,.tl>div,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div id="intro" role="dialog" aria-modal="true" aria-label="Introduction to Keshav on GitHub and FreeAgent6. Click anywhere to enter the site.">
-<canvas id="introGl" aria-hidden="true"></canvas>
-<div class="intro-card">
-<p class="intro-kick">github.com/keshavstack · open source</p>
-<h2>Keshav builds <em>FreeAgent6.</em></h2>
-<div class="intro-lines" aria-hidden="true">
-<p><span class="g">$</span> whoami → Keshav, developer from India</p>
-<p><span class="g">$</span> open freeagent6 → an AI coding agent for <span class="a">$0</span></p>
-<p><span class="g">$</span> routes → Ollama · Gemini · Groq · OpenRouter <span class="a">:free</span></p>
-<p><span class="g">$</span> usage → $0.00 spent · 216 tests · MIT · updated 2× daily</p>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Ten second introduction to Keshav on GitHub and FreeAgent6. Click anywhere to stop the intro and enter the site.">
+<canvas id="introGl" aria-hidden="true"></canvas><div class="fx-vig" aria-hidden="true"></div><div class="fx-scan" aria-hidden="true"></div><div class="fx-sweep" aria-hidden="true"></div>
+<section class="scene sc1" aria-hidden="true"><div><p class="type-line"><span class="dollar">$</span> <span id="typeUrl"></span><span class="type-cur"></span></p><p class="sc-sub">Open source · Built in public</p></div></section>
+<section class="scene sc2" aria-hidden="true"><div><h2 class="mega glitch"><span class="mask"><span>Keshav</span></span><span class="mask"><span class="mega2">builds in public<span class="mint">.</span></span></span></h2><div class="graph" id="introGraph"></div></div></section>
+<section class="scene sc3" aria-hidden="true"><div><h2 class="mega"><span class="mask"><span>Free<span class="mint">Agent6</span></span></span></h2>
+<div class="term-card"><span class="d"># an AI coding agent for</span> <span class="a">$0</span><br><span class="g">$</span> freeagent6 ask <span class="a">"fix the failing test"</span><br><span class="d">→ routed free · budget guard</span> <span class="g">$0.00 spent</span></div>
+<div class="routes"><span>Ollama <b>local</b></span><span>Gemini <b>free</b></span><span>Groq <b>free</b></span><span>OpenRouter <b>:free</b></span></div></div></section>
+<section class="scene sc4" aria-hidden="true"><div class="stat-row">
+<div class="st"><b class="mint" id="cntZero">$0.00</b><small>Spent, ever</small></div>
+<div class="st"><b id="cntTests">0</b><small>Tests passing</small></div>
+<div class="st"><b class="amber">v0.5.1</b><small>Latest release</small></div>
+<div class="st"><b>MIT</b><small>Open source</small></div></div></section>
+<section class="scene sc5"><div><div class="lock-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3v18" stroke="#14130e" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 4.5 8 12l10.5 7.5" stroke="#0d7a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="4.5" r="2.1" fill="#dd9426"/><circle cx="18.5" cy="19.5" r="2.1" fill="#0d7a4b"/></svg></div>
+<h2 class="mega"><span class="mask"><span>Keshav builds <span class="mint">FreeAgent6.</span></span></span></h2>
+<p class="handles">github.com/<b>keshavstack</b> &nbsp;·&nbsp; instagram <b>@keshavstack.dev</b></p></div></section>
+<div class="hud top" aria-hidden="true"><span>github.com/keshavstack</span><span class="hide-s"><span class="rec">●</span> Intro <span id="sceneNo">01</span> / 05</span></div>
+<div class="hud bot"><span>Click anywhere to stop the intro</span><span class="hud-btns"><button type="button" id="introSound" aria-pressed="false">Sound on</button><button type="button" class="enter" id="introSkip">Enter site →</button></span></div>
+<div class="intro-prog" aria-hidden="true"><i></i></div>
 </div>
-<div class="intro-bar" aria-hidden="true"><i></i></div>
-<div class="intro-foot"><span>Click anywhere to stop the intro &amp; enter</span><button class="intro-skip" type="button" id="introSkip">Enter site →</button></div>
-</div></div>
 <nav aria-label="Primary"><div class="wrap">
 <a class="logo" href="#top" aria-label="Keshav home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3v18" stroke="#f4efe3" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 4.5 8 12l10.5 7.5" stroke="#2fd08c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="4.5" r="2.1" fill="#dd9426"/><circle cx="18.5" cy="19.5" r="2.1" fill="#2fd08c"/><circle cx="6" cy="12" r="2" fill="#f4efe3"/></svg></span>Keshav</a>
 <div class="navlinks"><a href="#about">About</a><a href="#freeagent6">FreeAgent6</a><a href="#how">How $0 works</a><a href="#install">Install</a><a href="https://github.com/keshavstack/freeagent6" rel="noopener noreferrer">GitHub ↗</a></div>
@@ -953,35 +1008,82 @@ if(fine&&!reduced){var layers=[].slice.call(document.querySelectorAll(".about-gr
 <script>
 (function(){"use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* ---------- intro overlay: click anywhere stops it ---------- */
-var intro=document.getElementById("intro"),introDone=false,introRaf=0;
-function endIntro(){if(introDone||!intro)return;introDone=true;cancelAnimationFrame(introRaf);
+/* ---------- intro: 10s GitHub edit, click anywhere stops ---------- */
+var intro=document.getElementById("intro"),introDone=false,introRaf=0,introT0=performance.now(),actx=null,soundOn=false;
+function sfx(kind,delay){if(!actx)return;var t=actx.currentTime+(delay||0);
+ if(kind==="whoosh"){var b=actx.createBuffer(1,actx.sampleRate*.55,actx.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  var src=actx.createBufferSource();src.buffer=b;var f=actx.createBiquadFilter();f.type="bandpass";f.Q.value=1.1;
+  f.frequency.setValueAtTime(320,t);f.frequency.exponentialRampToValueAtTime(2600,t+.4);
+  var g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.14);g.gain.exponentialRampToValueAtTime(.001,t+.55);
+  src.connect(f);f.connect(g);g.connect(actx.destination);src.start(t)}
+ else{var o=actx.createOscillator(),g2=actx.createGain();o.type=kind==="bass"?"sine":"triangle";
+  o.frequency.setValueAtTime(kind==="bass"?92:kind==="tick"?1180:660,t);
+  if(kind==="bass")o.frequency.exponentialRampToValueAtTime(46,t+.5);
+  g2.gain.setValueAtTime(kind==="bass"?.24:.07,t);g2.gain.exponentialRampToValueAtTime(.001,t+(kind==="bass"?.55:.14));
+  o.connect(g2);g2.connect(actx.destination);o.start(t);o.stop(t+.6)}}
+function enableSound(){if(soundOn)return;soundOn=true;
+ try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ if(actx.state==="suspended")actx.resume();
+ var el=(performance.now()-introT0)/1000;
+ [[0,"tick"],[2,"whoosh"],[2.15,"bass"],[4.2,"whoosh"],[4.4,"bass"],[5.45,"blip"],[5.62,"blip"],[5.79,"blip"],[5.96,"blip"],[6.6,"whoosh"],[8.6,"whoosh"],[8.75,"bass"],[9.25,"blip"]].forEach(function(c){
+  if(c[0]>el+.05)sfx(c[1],c[0]-el)});
+ var btn=document.getElementById("introSound");
+ if(btn){btn.textContent="Sound on ✓";btn.setAttribute("aria-pressed","true")}}
+function endIntro(gesture){if(introDone||!intro)return;introDone=true;cancelAnimationFrame(introRaf);
+ if(gesture&&!soundOn){try{actx=new (window.AudioContext||window.webkitAudioContext)();sfx("whoosh",0);sfx("bass",.05)}catch(e){}}
+ else if(soundOn)sfx("whoosh",0);
  intro.classList.add("done");document.body.classList.remove("intro-lock");
  requestAnimationFrame(function(){document.body.classList.add("loaded")});
- setTimeout(function(){intro.remove()},800)}
+ setTimeout(function(){intro.remove()},760)}
 if(intro){document.body.classList.add("intro-lock");
- intro.addEventListener("click",endIntro);
- addEventListener("keydown",function(e){if(!introDone&&(e.key==="Escape"||e.key==="Enter"||e.key===" ")){e.preventDefault();endIntro()}});
- setTimeout(endIntro,reduced?3500:4800);
- var sk=document.getElementById("introSkip");if(sk)sk.focus({preventScroll:true});
- /* rotating node sphere behind the intro card */
- var ic=document.getElementById("introGl"),ix=ic.getContext("2d"),pts=[],i;
- for(i=0;i<150;i++){var y=1-(i/149)*2,r=Math.sqrt(Math.max(0,1-y*y)),t=i*2.39996;
-  pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+ intro.addEventListener("click",function(){endIntro(true)});
+ var snd=document.getElementById("introSound");
+ if(snd)snd.addEventListener("click",function(e){e.stopPropagation();enableSound()});
+ addEventListener("keydown",function(e){if(introDone)return;
+  if(e.key==="Escape"||e.key==="Enter"||e.key===" "){e.preventDefault();endIntro(true)}
+  else if(e.key==="m"||e.key==="M")enableSound()});
+ setTimeout(function(){endIntro(false)},reduced?2600:10000);
+ /* typewriter */
+ var url="github.com/keshavstack",tu=document.getElementById("typeUrl"),ti=0;
+ if(reduced){if(tu)tu.textContent=url}else{(function type(){if(introDone||!tu)return;
+   tu.textContent=url.slice(0,++ti);if(ti<url.length)setTimeout(type,52)})()}
+ /* contribution graph cascade */
+ var gr=document.getElementById("introGraph");
+ if(gr){for(var c=0;c<46;c++)for(var r2=0;r2<7;r2++){var tile=document.createElement("i");
+   var lvl=Math.random();tile.className="on"+(lvl>.86?" l4":lvl>.68?" l3":lvl>.45?" l2":lvl>.22?" l1":"");
+   tile.style.animationDelay=(2.25+c*.028+r2*.045+Math.random()*.12)+"s";gr.appendChild(tile)}}
+ /* scene counter + test count-up */
+ var sn=document.getElementById("sceneNo"),ct=document.getElementById("cntTests");
+ (function tick(){if(introDone)return;var el=(performance.now()-introT0)/1000;
+   if(sn)sn.textContent="0"+(el<2?1:el<4.2?2:el<6.6?3:el<8.6?4:5);
+   if(ct&&el>6.75){var p=Math.min(1,(el-6.75)/1.25);ct.textContent=Math.round(216*(1-Math.pow(1-p,3)))}
+   requestAnimationFrame(tick)})();
+ /* canvas: contribution landscape + commit streaks, slow dolly */
+ var ic=document.getElementById("introGl"),ix=ic.getContext("2d"),dots=[],streaks=[],i;
+ for(i=0;i<260;i++)dots.push({x:Math.random(),y:Math.random(),z:Math.random(),a:Math.random()});
+ for(i=0;i<26;i++)streaks.push({x:Math.random(),y:Math.random()*.7,s:.25+Math.random()*.8,l:40+Math.random()*130});
  function introFrame(now){if(introDone)return;introRaf=requestAnimationFrame(introFrame);
   var w=ic.clientWidth,h=ic.clientHeight,d=Math.min(2,devicePixelRatio||1);
   if(ic.width!==w*d){ic.width=w*d;ic.height=h*d}
   ix.setTransform(d,0,0,d,0,0);ix.clearRect(0,0,w,h);
-  var a=now*.00022,ca=Math.cos(a),sa=Math.sin(a),R=Math.min(w,h)*.42,cx=w*.72,cy=h*.42,proj=[];
-  pts.forEach(function(p){var x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,s=1/(1.6+z*.55);
-   proj.push([cx+x*R*s,cy+p[1]*R*s,z])});
-  ix.lineWidth=1;
-  for(var j=0;j<proj.length;j++)for(var k=j+1;k<proj.length;k++){
-   var dx=proj[j][0]-proj[k][0],dy=proj[j][1]-proj[k][1];
-   if(dx*dx+dy*dy<2600){ix.strokeStyle="rgba(47,208,140,"+(.14-Math.abs(proj[j][2])*.07)+")";
-    ix.beginPath();ix.moveTo(proj[j][0],proj[j][1]);ix.lineTo(proj[k][0],proj[k][1]);ix.stroke()}}
-  proj.forEach(function(p){ix.fillStyle=p[2]<0?"rgba(221,148,38,.9)":"rgba(47,208,140,.85)";
-   ix.beginPath();ix.arc(p[0],p[1],p[2]<0?2.4:1.7,0,6.283);ix.fill()})}
+  var el=(now-introT0)/1000,dolly=1+el*.012,cx=w/2,cy=h*.46;
+  var grad=ix.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.75);
+  grad.addColorStop(0,"rgba(20,52,34,.85)");grad.addColorStop(.55,"rgba(12,22,14,.55)");grad.addColorStop(1,"rgba(10,13,10,0)");
+  ix.fillStyle=grad;ix.fillRect(0,0,w,h);
+  streaks.forEach(function(st){st.x+=st.s*.0016;if(st.x>1.15){st.x=-.15;st.y=Math.random()*.7}
+   var x=st.x*w,y=st.y*h;var lg=ix.createLinearGradient(x-st.l,y,x,y);
+   lg.addColorStop(0,"rgba(47,208,140,0)");lg.addColorStop(1,"rgba(47,208,140,.5)");
+   ix.strokeStyle=lg;ix.lineWidth=1.6;ix.beginPath();ix.moveTo(x-st.l,y);ix.lineTo(x,y);ix.stroke()});
+  dots.forEach(function(p){var px=cx+(p.x-.5)*w*1.25*dolly,py=cy+(p.y-.5)*h*1.25*dolly+Math.sin(now*.0006+p.a*6.28)*5;
+   var tw=.35+.65*Math.abs(Math.sin(now*.0011+p.a*9));
+   ix.fillStyle=p.a>.86?"rgba(221,148,38,"+(.85*tw)+")":"rgba(47,208,140,"+(.55*tw)+")";
+   var sz=(p.z*2.6+.8)*dolly;ix.fillRect(px,py,sz,sz)});
+  /* floor grid */
+  ix.strokeStyle="rgba(47,208,140,.13)";ix.lineWidth=1;
+  for(var gline=0;gline<9;gline++){var gy=h*.72+gline*gline*2.1+((now*.012)%14);
+   if(gy>h)continue;ix.beginPath();ix.moveTo(0,gy);ix.lineTo(w,gy);ix.stroke()}
+  for(var v=-8;v<=8;v++){ix.beginPath();ix.moveTo(cx+v*w*.035,h*.72);ix.lineTo(cx+v*w*.16,h);ix.stroke()}}
  if(!reduced)introRaf=requestAnimationFrame(introFrame);}
 /* ---------- interactive 3D model lab ---------- */
 function edgesByDist(P,maxD){var E=[];for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
