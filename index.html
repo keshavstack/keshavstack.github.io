@@ -12,7 +12,9 @@
 <meta property="og:description" content="An open-source AI coding agent on local models and free tiers. Hard $0 budget guard.">
 <meta property="og:url" content="https://keshavstack.vercel.app/">
 <meta name="twitter:card" content="summary">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f4efe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314130e'/%3E%3Cpath d='M20 12v40' stroke='%23f4efe3' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M46 14 24 32l22 18' fill='none' stroke='%232fd08c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='14' r='5' fill='%23dd9426'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Keshav","url":"https://keshavstack.vercel.app/","sameAs":["https://github.com/keshavstack","https://www.instagram.com/keshavstack.dev/"]}</script>
 <style>
@@ -51,7 +53,8 @@ h1 .dot{color:var(--green)}
 .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#3a382c}.dots i:first-child{background:var(--amber)}.dots i:nth-child(2){background:var(--mint)}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .tabs button{font-family:var(--mono);font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid #3a382c;background:transparent;color:#c9c2a8;cursor:pointer;transition:all .25s}
-.tabs button[aria-selected="true"]{background:var(--mint);color:var(--dark);border-color:var(--mint);font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--mint);color:var(--dark);border-color:var(--mint);font-weight:700}
+.term-progress{height:3px;border-radius:99px;background:#2c2b21;overflow:hidden;margin:-6px 0 14px}.term-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mint),var(--amber));border-radius:99px}
 .term pre{font-family:var(--mono);font-size:clamp(12.5px,1.5vw,14.5px);line-height:1.75;white-space:pre-wrap;min-height:190px}
 .term .g{color:var(--mint)}.term .a{color:var(--amber)}.term .d{color:#8f8871}.term .r{color:#ff8a70}
 .chip{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:13px;background:rgba(47,208,140,.14);color:var(--mint);padding:6px 14px;border-radius:999px;border:1px solid rgba(47,208,140,.4)}
@@ -283,7 +286,10 @@ td code{display:inline-block;transition:transform .3s var(--ease),color .3s}tr:h
 .copy{transition:all .3s var(--ease)}.copy:hover{transform:translateY(-2px) scale(1.05)}.copy:active{transform:scale(.94)}
 .tl{position:relative}.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--green),var(--mint),var(--amber));transform:scaleY(var(--tlp,0));transform-origin:top}
 .tl>div{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.tl.in>div{opacity:1;transform:none}.tl.in>div:nth-child(2){transition-delay:.1s}.tl.in>div:nth-child(3){transition-delay:.2s}.tl.in>div:nth-child(4){transition-delay:.3s}
+.tl.in>div{opacity:1;transform:none}.tl.in>div:nth-child(2){transition-delay:.1s}.tl.in>div:nth-child(3){transition-delay:.2s}.tl.in>div:nth-child(4){transition-delay:.3s}.tl.in>div:nth-child(5){transition-delay:.4s}
+.latest-badge{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);background:var(--mint);padding:3px 10px;border-radius:999px;vertical-align:2px;animation:pulseDot 2.4s ease-in-out infinite}
+.tl .latest::before{background:var(--mint)}
+.tl code{font-family:var(--mono);font-size:.92em;background:var(--paper2);padding:1px 7px;border-radius:6px}
 .tl div:hover h3{color:var(--green)}.tl h3{transition:color .3s}
 details .faq-body{overflow:hidden}summary{transition:color .3s,transform .3s var(--ease)}summary:hover{color:var(--green);transform:translateX(5px)}
 .connect a .arr{animation:floatY 3.4s ease-in-out infinite}
@@ -300,7 +306,7 @@ h2 em .w{background:inherit;-webkit-background-clip:text;background-clip:text;co
 </style>
 <noscript><style>.hero .kicker,.hero h1,.hero .role,.hero .lede,.hero .cta,.hero .stats,.hero .term,h2 .w,tbody tr,.tl>div,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<nav><div class="wrap">
+<nav aria-label="Primary"><div class="wrap">
 <a class="logo" href="#top" aria-label="Keshav home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3v18" stroke="#f4efe3" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 4.5 8 12l10.5 7.5" stroke="#2fd08c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="4.5" r="2.1" fill="#dd9426"/><circle cx="18.5" cy="19.5" r="2.1" fill="#2fd08c"/><circle cx="6" cy="12" r="2" fill="#f4efe3"/></svg></span>Keshav</a>
 <div class="navlinks"><a href="#about">About</a><a href="#freeagent6">FreeAgent6</a><a href="#how">How $0 works</a><a href="#install">Install</a><a href="https://github.com/keshavstack/freeagent6" rel="noopener noreferrer">GitHub ↗</a></div>
 </div></nav>
@@ -323,14 +329,15 @@ h2 em .w{background:inherit;-webkit-background-clip:text;background-clip:text;co
 <div class="stat"><b>2×</b><span>updates daily</span></div>
 </div>
 </div>
-<div class="term" role="img" aria-label="Terminal demo: FreeAgent6 reviews a diff, runs tests, and reports zero dollars spent">
+<div class="term" role="region" aria-label="Terminal demo with sample FreeAgent6 output">
 <div class="term-head"><span class="dots"><i></i><i></i><i></i></span><span>freeagent6 · sample output</span></div>
-<div class="tabs" role="tablist" aria-label="Demo commands">
-<button role="tab" aria-selected="true" data-demo="0">review</button>
-<button role="tab" aria-selected="false" data-demo="1">test</button>
-<button role="tab" aria-selected="false" data-demo="2">usage</button>
-<button role="tab" aria-selected="false" data-demo="3">explain</button>
+<div class="tabs" role="group" aria-label="Demo commands">
+<button type="button" aria-pressed="true" data-demo="0">review</button>
+<button type="button" aria-pressed="false" data-demo="1">test</button>
+<button type="button" aria-pressed="false" data-demo="2">usage</button>
+<button type="button" aria-pressed="false" data-demo="3">explain</button>
 </div>
+<div class="term-progress" aria-hidden="true"><i id="termBar"></i></div>
 <pre id="termOut" aria-hidden="true"></pre>
 <span class="chip">$0.00 spent · budget guard on</span>
 </div>
@@ -410,7 +417,7 @@ h2 em .w{background:inherit;-webkit-background-clip:text;background-clip:text;co
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Command reference</p><h2>Calm, readable, <em>scriptable.</em></h2><p>Most commands support <code style="font-family:var(--mono)">--json</code> for scripts and CI. This section deliberately sits still.</p></div>
 <div class="tablewrap reveal"><table>
-<thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code>freeagent6 ask "task"</code></td><td>One-shot agent task in the current project</td></tr>
 <tr><td><code>freeagent6 chat --session name</code></td><td>Interactive session, resumable later</td></tr>
 <tr><td><code>freeagent6 init</code></td><td>Scaffold config + AGENTS.md project instructions</td></tr>
@@ -421,6 +428,12 @@ h2 em .w{background:inherit;-webkit-background-clip:text;background-clip:text;co
 <tr><td><code>freeagent6 doctor --live</code></td><td>Route readiness, budget, provider health</td></tr>
 <tr><td><code>freeagent6 usage --days 7</code></td><td>Per-day usage and cost dashboard</td></tr>
 <tr><td><code>freeagent6 ask --dry-run "…"</code></td><td>Preview the diff, change nothing</td></tr>
+<tr><td><code>freeagent6 check --strict</code></td><td>Pre-commit gate: secrets fail, FIXME and oversized files warn</td></tr>
+<tr><td><code>freeagent6 stats</code></td><td>Repo files and lines by language, offline</td></tr>
+<tr><td><code>freeagent6 todo</code></td><td>Scan TODO / FIXME / HACK markers, export a checklist</td></tr>
+<tr><td><code>freeagent6 changelog</code></td><td>Grouped release notes from git history</td></tr>
+<tr><td><code>freeagent6 usage --forecast</code></td><td>Month-end spend projection, labelled as an estimate</td></tr>
+<tr><td><code>freeagent6 config --export cfg.json</code></td><td>Portable config — key values are never exported</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -445,6 +458,7 @@ pip install -e .
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Built in public</p><h2>Shipped, <em>then shipped again.</em></h2></div>
 <div class="tl reveal">
+<div class="latest"><b>v0.5.0</b><span class="latest-badge">Latest</span><h3>Offline toolbox</h3><p>Pre-commit <code>check</code> gate, repo <code>stats</code>, <code>todo</code> scanner, <code>changelog</code> writer, portable config export/import, budget alerts and spend forecast. 209 tests, still $0 by default.</p></div>
 <div><b>v0.4.0</b><h3>It reviews its own work</h3><p>Diff review, test runner, attachable context, usage dashboard, explain, session portability, retry/backoff. 140 tests then.</p></div>
 <div><b>v0.3.0</b><h3>Detail release</h3><p>Project scaffolding with AGENTS.md, commit messages, streaming, atomic multi-file edits with rollback, strict config validation, CI on Python 3.10–3.14.</p></div>
 <div><b>v0.2.0</b><h3>Foundations</h3><p>Sessions, diff preview and dry-run, shell completions, JSON output, docs site, community health files.</p></div>
@@ -504,18 +518,25 @@ var demos=[
 '<span class="d">$</span> freeagent6 usage --days 7\nmon  ██████░░░░  42 req   <span class="g">$0.00</span>\ntue  ██████████  67 req   <span class="g">$0.00</span>\nwed  ████░░░░░░  31 req   <span class="g">$0.00</span>\n<span class="d">budget guard: $0 · paid routes blocked</span>',
 '<span class="d">$</span> freeagent6 explain router.py\n<span class="g">router.py</span> decides where each request goes:\nlocal Ollama first, then free tiers in\norder, with fallback on rate limits.\n<span class="d">read-only · route: gemini free · $0.00</span>'];
 var out=document.getElementById("termOut"),tabs=[].slice.call(document.querySelectorAll(".tabs button")),di=0,timer=null;
-function show(i){di=i;tabs.forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});
+var bar=document.getElementById("termBar"),barAnim=null,paused=false;
+function barGo(){if(!bar||reduced||paused)return;if(barAnim)barAnim.cancel();barAnim=bar.animate([{width:"0%"},{width:"100%"}],{duration:5200,easing:"linear",fill:"forwards"})}
+function show(i){di=i;tabs.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});barGo();
  if(reduced){out.innerHTML=demos[i];return}
  var plain=demos[i],n=0;out.innerHTML="";
- (function type(){n+=3;out.innerHTML=plain.slice(0,n);if(n<plain.length)timer=setTimeout(type,14)})()}
+ (function type(){n+=3;while(n<plain.length&&plain.lastIndexOf("<",n-1)>plain.lastIndexOf(">",n-1))n++;out.innerHTML=plain.slice(0,n);if(n<plain.length)timer=setTimeout(type,14)})()}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){clearTimeout(timer);show(i);auto()})});
-function auto(){if(reduced)return;clearInterval(auto.id);auto.id=setInterval(function(){show((di+1)%demos.length)},5200)}
+function auto(){if(reduced)return;clearInterval(auto.id);auto.id=setInterval(function(){if(!paused&&!document.hidden)show((di+1)%demos.length)},5200)}
+var termEl=document.querySelector(".term");
+if(termEl&&!reduced){var hold=function(v){paused=v;if(barAnim){if(v)barAnim.pause();else{barAnim.play();}}if(!v)auto()};
+termEl.addEventListener("pointerenter",function(){hold(true)});termEl.addEventListener("pointerleave",function(){hold(false)});
+termEl.addEventListener("focusin",function(){hold(true)});termEl.addEventListener("focusout",function(){hold(false)})}
 show(0);auto();
 /* copy buttons */
 document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
  var t=b.dataset.copy.replace(/&#10;/g,"\n");
- if(navigator.clipboard)navigator.clipboard.writeText(t);
- b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1600)})});
+ function done(ok){b.textContent=ok?"Copied ✓":"Copy failed";setTimeout(function(){b.textContent="Copy"},1800)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});
+ else done(false)})});
 /* ---- generative flow field (seeded, cursor-aware) ---- */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var cv=document.getElementById("flow"),ctx=cv.getContext("2d"),seed=1407,parts=[],mx=-999,my=-999,running=true,visible=true,W=0,H=0;
@@ -771,8 +792,8 @@ if(glow&&fine&&!reduced){var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy,raf=0;
  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;glow.style.opacity="1";if(!raf)loop()},{passive:true});
  function loop(){gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;glow.style.transform="translate("+(gx-260)+"px,"+(gy-260)+"px)";raf=(Math.abs(tx-gx)>.5||Math.abs(ty-gy)>.5)?requestAnimationFrame(loop):0}}
 /* keyboard tabs */
-var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
-tabs.forEach(function(b,i){b.tabIndex=b.getAttribute("aria-selected")==="true"?0:-1;
+var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+tabs.forEach(function(b,i){
  b.addEventListener("keydown",function(e){var n=null;if(e.key==="ArrowRight")n=(i+1)%tabs.length;if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;if(n!==null){tabs[n].focus();tabs[n].click()}})});
 /* copy feedback a11y */
 document.querySelectorAll(".copy").forEach(function(b){b.setAttribute("aria-live","polite")});
