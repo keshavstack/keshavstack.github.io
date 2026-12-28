@@ -287,6 +287,7 @@ td code{display:inline-block;transition:transform .3s var(--ease),color .3s}tr:h
 .tl{position:relative}.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--green),var(--mint),var(--amber));transform:scaleY(var(--tlp,0));transform-origin:top}
 .tl>div{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .tl.in>div{opacity:1;transform:none}.tl.in>div:nth-child(2){transition-delay:.1s}.tl.in>div:nth-child(3){transition-delay:.2s}.tl.in>div:nth-child(4){transition-delay:.3s}.tl.in>div:nth-child(5){transition-delay:.4s}
+.tl.in>div:nth-child(6){transition-delay:.5s}
 .latest-badge{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);background:var(--mint);padding:3px 10px;border-radius:999px;vertical-align:2px;animation:pulseDot 2.4s ease-in-out infinite}
 .tl .latest::before{background:var(--mint)}
 .tl code{font-family:var(--mono);font-size:.92em;background:var(--paper2);padding:1px 7px;border-radius:6px}
@@ -471,6 +472,10 @@ body.intro-lock{overflow:hidden}
 .live-card:hover{transform:translateY(-5px) rotate(-.5deg)}
 .live-card b{font-size:42px;letter-spacing:-.04em;display:block}.live-card span{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--ink2)}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
+.ship-strip{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--dark);color:#f4efe3;border-radius:18px;padding:18px 24px;font-family:var(--mono);font-size:14px;flex-wrap:wrap}
+.ship-strip .live-dot{flex:none}.ship-strip b{color:var(--mint);font-weight:700}.ship-strip .when{opacity:.65;margin-left:auto;white-space:nowrap}
+@media(max-width:640px){.ship-strip .when{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ship-strip .live-dot{animation:none}}
 @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
 .play{background:var(--dark);color:#e9e4d4;border-radius:20px;padding:24px;box-shadow:0 40px 80px -30px rgba(26,25,19,.5)}
 .play pre{font-family:var(--mono);font-size:14px;line-height:1.8;white-space:pre-wrap;min-height:210px}
@@ -497,26 +502,26 @@ body.intro-lock{overflow:hidden}
 <section class="scene sc2" aria-hidden="true"><div class="ghwin zoom"><div class="gh-bar"><span class="gh-dots"><i></i><i></i><i></i></span><span class="gh-url">github.com/keshavstack/freeagent6 · main ▾</span></div>
 <div class="gh-body" style="grid-template-columns:1.65fr .85fr"><div class="gh-files rowin">
 <div><b>📁 freeagent6/</b><small>agent · router · tools</small></div>
-<div><b>📁 tests/</b><small>216 tests</small></div>
+<div><b>📁 tests/</b><small>232 tests</small></div>
 <div><b>📁 examples/</b><small>doctor_gate.py</small></div>
 <div><b>📁 docs/</b><small>guides · growth</small></div>
 <div><b>📄 README.md</b><small>quickstart</small></div>
-<div><b>📄 CHANGELOG.md</b><small>v0.5.1</small></div>
+<div><b>📄 CHANGELOG.md</b><small>v0.5.2</small></div>
 <div><b>📄 pyproject.toml</b><small>zero runtime deps</small></div></div>
-<div class="gh-about"><h4>Languages</h4><span style="color:#3572A5">●</span> Python <b>100%</b><br><br><h4>Releases</h4><b style="color:#58a6ff">v0.5.1</b> <span class="gh-topic">Latest</span><br><br><h4>Contributors</h4>keshavstack</div></div></div></section>
+<div class="gh-about"><h4>Languages</h4><span style="color:#3572A5">●</span> Python <b>100%</b><br><br><h4>Releases</h4><b style="color:#58a6ff">v0.5.2</b> <span class="gh-topic">Latest</span><br><br><h4>Contributors</h4>keshavstack</div></div></div></section>
 <section class="scene sc3" aria-hidden="true"><div class="ghwin pan"><div class="gh-bar"><span class="gh-dots"><i></i><i></i><i></i></span><span class="gh-url">freeagent6 / README.md</span></div>
 <div class="gh-readme"><img src="assets/hero-v4.svg" alt="">
-<div class="gh-badges"><span class="b">CI · GitHub Actions</span><span class="g">Licence: MIT</span><span>Python 3.10+</span><span class="g">default cost: $0</span><span>runtime deps: none</span><span>release v0.5.1</span></div>
+<div class="gh-badges"><span class="b">CI · GitHub Actions</span><span class="g">Licence: MIT</span><span>Python 3.10+</span><span class="g">default cost: $0</span><span>runtime deps: none</span><span>version v0.5.2</span></div>
 <p style="text-align:center;color:#c9d1d9;margin-top:12px;line-height:1.6"><b>Claude-class AI coding for $0</b> — local models through Ollama and legitimate free tiers, automatic fallback on rate limits, hard monthly budget guard that defaults to <b style="color:#7ee787">$0</b>.</p></div></div></section>
 <section class="scene sc4" aria-hidden="true"><div><h2 class="mega" style="font-size:clamp(52px,11vw,150px)"><span class="mask"><span style="animation:rise .85s var(--ease) 9.62s forwards">Free<span class="mint">Agent6</span></span></span></h2>
 <div class="term-card"><span class="g">$</span> freeagent6 doctor<br><span class="d">✓ free route ready · Ollama local</span><br><span class="g">$</span> freeagent6 check<br><span class="d">✓ secret scan clean · gate PASS</span><br><span class="g">$</span> freeagent6 usage<br><span class="d">→ spent</span> <span class="g">$0.0000</span> <span class="d">· budget guard ON</span></div>
 <div class="routes"><span>Ollama <b>local</b></span><span>Gemini <b>free</b></span><span>Groq <b>free</b></span><span>OpenRouter <b>:free</b></span></div></div></section>
 <section class="scene sc5" aria-hidden="true"><div><div class="gh-checks"><p style="font-family:var(--mono);letter-spacing:.2em;color:#8fa393;text-transform:uppercase;font-size:13px">▶ Actions · main</p>
 <div class="gh-check"><i>✓</i> CI — ruff + mypy <small>passed</small></div>
-<div class="gh-check"><i>✓</i> CI — 216 tests <small>passed</small></div>
+<div class="gh-check"><i>✓</i> CI — 232 tests <small>passed</small></div>
 <div class="gh-check"><i>✓</i> CodeQL security scan <small>passed</small></div>
 <div class="gh-check"><i>✓</i> Secret scan <small>clean</small></div></div>
-<div class="stat-row" style="margin-top:34px"><div class="st"><b class="mint">$0.00</b><small>Spent, ever</small></div><div class="st"><b id="cntTests">0</b><small>Tests passing</small></div><div class="st"><b class="amber">v0.5.1</b><small>Latest release</small></div></div></div></section>
+<div class="stat-row" style="margin-top:34px"><div class="st"><b class="mint">$0.00</b><small>Spent, ever</small></div><div class="st"><b id="cntTests">0</b><small>Tests passing</small></div><div class="st"><b class="amber">v0.5.2</b><small>Latest version</small></div></div></div></section>
 <section class="scene sc6"><div><div class="lock-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3v18" stroke="#14130e" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 4.5 8 12l10.5 7.5" stroke="#0d7a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="4.5" r="2.1" fill="#dd9426"/><circle cx="18.5" cy="19.5" r="2.1" fill="#0d7a4b"/></svg></div>
 <h2 class="mega"><span class="mask"><span>Keshav builds <span class="mint">FreeAgent6.</span></span></span></h2>
 <p class="handles">github.com/<b>keshavstack</b> &nbsp;·&nbsp; instagram <b>@keshavstack.dev</b></p></div></section>
@@ -529,7 +534,7 @@ body.intro-lock{overflow:hidden}
 <div class="navlinks"><a href="#about">About</a><a href="#freeagent6">FreeAgent6</a><a href="#how">How $0 works</a><a href="#install">Install</a><a href="https://github.com/keshavstack/freeagent6" rel="noopener noreferrer">GitHub ↗</a></div>
 </div></nav>
 <header class="hero" id="top">
-<canvas id="flow" aria-hidden="true"></canvas><canvas id="gl3d" aria-hidden="true"></canvas><span class="chip3d chip-a" data-depth="26"><b>$0.00</b> spent</span><span class="chip3d chip-b" data-depth="-18"><b>216</b> tests</span><span class="chip3d chip-c" data-depth="14">MIT · open source</span>
+<canvas id="flow" aria-hidden="true"></canvas><canvas id="gl3d" aria-hidden="true"></canvas><span class="chip3d chip-a" data-depth="26"><b>$0.00</b> spent</span><span class="chip3d chip-b" data-depth="-18"><b>232</b> tests</span><span class="chip3d chip-c" data-depth="14">MIT · open source</span>
 <div class="wrap">
 <div>
 <p class="kicker">Open source · Built in public · India</p>
@@ -541,7 +546,7 @@ body.intro-lock{overflow:hidden}
 <a class="btn ghost" href="https://www.instagram.com/keshavstack.dev/" rel="noopener noreferrer">@keshavstack.dev</a>
 </div>
 <div class="stats">
-<div class="stat"><b data-count="216">0</b><span>tests passing</span></div>
+<div class="stat"><b data-count="232">0</b><span>tests passing</span></div>
 <div class="stat"><b>$0</b><span>default budget</span></div>
 <div class="stat"><b data-count="5">0</b><span>model routes</span></div>
 <div class="stat"><b>2×</b><span>updates daily</span></div>
@@ -574,7 +579,7 @@ body.intro-lock{overflow:hidden}
 <div class="big layer2">$0<small> guard</small></div></article>
 <article class="card3d reveal"><div class="layer"><code>freeagent6 review</code><h3>Reviews its own code</h3>
 <p>Offline diff checks, then AI review, then tests explained.</p></div>
-<div class="big layer2">216</div><p class="layer">tests passing</p></article>
+<div class="big layer2">232</div><p class="layer">tests passing</p></article>
 <article class="card3d reveal"><div class="layer"><code>freeagent6 stats</code><h3>Know your repo</h3>
 <p>Languages, lines, largest files — a markdown table for your README.</p></div>
 <div class="bars" aria-hidden="true"><i style="height:92%"></i><i style="height:64%"></i><i style="height:78%"></i><i style="height:42%"></i><i style="height:56%"></i><i style="height:30%"></i></div></article>
@@ -583,7 +588,7 @@ body.intro-lock{overflow:hidden}
 <div class="mini">FIXME · 2 &nbsp; TODO · 5<br><span class="g">--format markdown</span></div></article>
 <article class="card3d reveal"><div class="layer"><code>freeagent6 changelog</code><h3>Release notes, written</h3>
 <p>Grouped notes from git history — and it refuses to clobber hand-written ones.</p></div>
-<div class="big layer2">v0.5<small>.1</small></div></article>
+<div class="big layer2">v0.5<small>.2</small></div></article>
 <article class="card3d wide reveal"><div class="layer"><code>freeagent6 usage --forecast</code><h3>Month-end spend, projected honestly</h3>
 <p>A straight-line estimate, labelled as one — with a warning if the pace would hit the budget guard. At the default budget the forecast is boring, on purpose.</p></div>
 <div class="big layer2">$0.0000</div></article>
@@ -635,7 +640,7 @@ route 5 · paid        <span class="a">locked at $0</span></div>
 </div></div></section>
 
 <section id="freeagent6"><div class="wrap">
-<div class="sec-head reveal"><p class="kicker">FreeAgent6 · v0.5.1</p><h2>It reviews its <em>own work.</em></h2>
+<div class="sec-head reveal"><p class="kicker">FreeAgent6 · v0.5.2</p><h2>It reviews its <em>own work.</em></h2>
 <p>A confirmation-gated agent loop: it shows diffs before applying them, asks before shell commands, and rolls back multi-file edits atomically if anything fails.</p></div>
 <div class="cap reveal">
 <div class="cap-row"><span class="no">01</span><h3>Diff review</h3><p>Offline checks catch hard-coded credentials, debug output, TODO markers and untested code — then an AI review runs through the free router. <code>--strict</code> fails CI on errors.</p><code>freeagent6 review</code></div>
@@ -693,7 +698,8 @@ pip install -e .
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Built in public</p><h2>Shipped, <em>then shipped again.</em></h2></div>
 <div class="tl reveal" id="changelogTl" aria-label="Changelog timeline, click a release to focus it">
-<div class="latest"><b>v0.5.1</b><span class="latest-badge">Latest</span><h3>Offline toolbox</h3><p>Pre-commit <code>check</code> gate, repo <code>stats</code>, <code>todo</code> scanner, <code>changelog</code> writer, portable config export/import, budget alerts, spend forecast, and a doctor that scripts and CI can trust. 216 tests, still $0 by default.</p></div>
+<div class="latest"><b>v0.5.2</b><span class="latest-badge">Latest</span><h3>Hardened shell, smarter doctor</h3><p>Shell-sandbox escapes closed, and <code>doctor</code> now spots a missing Ollama model and low RAM with plain fix-it guidance instead of a cryptic failure. 232 tests, still $0 by default.</p></div>
+<div><b>v0.5.1</b><h3>Offline toolbox</h3><p>Pre-commit <code>check</code> gate, repo <code>stats</code>, <code>todo</code> scanner, <code>changelog</code> writer, portable config export/import, budget alerts, spend forecast, and a doctor that scripts and CI can trust. 216 tests, still $0 by default.</p></div>
 <div><b>v0.4.0</b><h3>It reviews its own work</h3><p>Diff review, test runner, attachable context, usage dashboard, explain, session portability, retry/backoff. 140 tests then.</p></div>
 <div><b>v0.3.0</b><h3>Detail release</h3><p>Project scaffolding with AGENTS.md, commit messages, streaming, atomic multi-file edits with rollback, strict config validation, CI on Python 3.10–3.14.</p></div>
 <div><b>v0.2.0</b><h3>Foundations</h3><p>Sessions, diff preview and dry-run, shell completions, JSON output, docs site, community health files.</p></div>
@@ -720,8 +726,9 @@ pip install -e .
 <div class="live-card"><b id="ghStars">1</b><span>Stars</span></div>
 <div class="live-card"><b id="ghForks">0</b><span>Forks</span></div>
 <div class="live-card"><b id="ghIssues">0</b><span>Open issues</span></div>
-<div class="live-card"><b id="ghRelease">v0.5.1</b><span>Latest release</span></div>
-</div></div></section>
+<div class="live-card"><b id="ghRelease">v0.5.0</b><span>Latest release</span></div>
+</div>
+<p class="ship-strip reveal"><span class="live-dot" aria-hidden="true"></span><span>Last shipped&nbsp;<b id="shipVer">v0.5.2</b>&nbsp;<span id="shipMsg">shell sandbox hardening, doctor Ollama model guidance</span></span><span class="when" id="shipWhen">on GitHub</span></p></div></section>
 <section id="playground" style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Demo playground</p><h2>Try the terminal. <em>No install.</em></h2><p>A faithful simulation of real commands and output. Pick your system, copy the install, then play.</p></div>
 <div class="os-tabs reveal" role="group" aria-label="Operating system">
@@ -758,7 +765,7 @@ pip install -e .
 "use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* marquee */
-var words=["OLLAMA","GEMINI","GROQ","OPENROUTER :FREE","PYTHON 3.10+","MIT LICENSE","$0 DEFAULT","216 TESTS","NO TELEMETRY"];
+var words=["OLLAMA","GEMINI","GROQ","OPENROUTER :FREE","PYTHON 3.10+","MIT LICENSE","$0 DEFAULT","232 TESTS","NO TELEMETRY"];
 var seq=words.map(function(w){return "<span>"+w+"</span><i>✦</i>"}).join("");
 document.getElementById("mq").innerHTML=seq+seq;
 /* rotator */
@@ -773,7 +780,7 @@ document.querySelectorAll(".reveal,.stats").forEach(function(el){io.observe(el)}
 /* terminal demos (sample output, labelled) */
 var demos=[
 '<span class="d">$</span> freeagent6 review\n<span class="r">✗</span> hard-coded credential pattern  <span class="d">config.py:14</span>\n<span class="a">!</span> TODO left in changed code      <span class="d">app.py:88</span>\n<span class="a">!</span> changed code has no tests\n<span class="g">✓</span> AI review: validation looks correct\n<span class="d">route: ollama (local) · cost $0.00</span>',
-'<span class="d">$</span> freeagent6 test\n<span class="d">detected:</span> unittest\n<span class="g">✓</span> 216 passed · 0 failed · 3.2s\n<span class="d">route: local · cost $0.00</span>',
+'<span class="d">$</span> freeagent6 test\n<span class="d">detected:</span> unittest\n<span class="g">✓</span> 232 passed · 0 failed · 3.2s\n<span class="d">route: local · cost $0.00</span>',
 '<span class="d">$</span> freeagent6 usage --days 7\nmon  ██████░░░░  42 req   <span class="g">$0.00</span>\ntue  ██████████  67 req   <span class="g">$0.00</span>\nwed  ████░░░░░░  31 req   <span class="g">$0.00</span>\n<span class="d">budget guard: $0 · paid routes blocked</span>',
 '<span class="d">$</span> freeagent6 explain router.py\n<span class="g">router.py</span> decides where each request goes:\nlocal Ollama first, then free tiers in\norder, with fallback on rate limits.\n<span class="d">read-only · route: gemini free · $0.00</span>'];
 var out=document.getElementById("termOut"),tabs=[].slice.call(document.querySelectorAll(".tabs button")),di=0,timer=null;
@@ -1186,7 +1193,7 @@ if(intro){document.body.classList.add("intro-lock");
  var sn=document.getElementById("sceneNo"),ct=document.getElementById("cntTests");
  (function tick(){if(introDone)return;var el=(performance.now()-introT0)/1000;
    if(sn)sn.textContent="0"+(el<3?1:el<6?2:el<9.5?3:el<12.5?4:el<15.5?5:6);
-   if(ct&&el>14.35){var p=Math.min(1,(el-14.35)/1);ct.textContent=Math.round(216*(1-Math.pow(1-p,3)))}
+   if(ct&&el>14.35){var p=Math.min(1,(el-14.35)/1);ct.textContent=Math.round(232*(1-Math.pow(1-p,3)))}
    requestAnimationFrame(tick)})();
  /* canvas: contribution landscape + commit streaks, slow dolly */
  var ic=document.getElementById("introGl"),ix=ic.getContext("2d"),dots=[],streaks=[],i;
@@ -1246,8 +1253,8 @@ function helix(){var P=[],E=[],i;
 var DATA=[
  {kick:"Model 01 · Router",title:"Router Core",text:"Every request starts local with Ollama, then falls back through Gemini, Groq and OpenRouter free models. A rate limit moves the request along instead of failing it.",code:'<span class="g">$</span> freeagent6 doctor --live\nroute 1 · ollama      <span class="g">$0.00</span>\nroute 5 · paid        <span class="a">locked at $0</span>'},
  {kick:"Model 02 · Guard",title:"Budget Ring",text:"The budget defaults to exactly $0. Paid routes are refused before a request is ever sent, and usage proves the total — boring on purpose.",code:'<span class="g">$</span> freeagent6 usage --forecast\nmonth-end estimate    <span class="g">$0.0000</span>\nbudget guard          <span class="a">on</span>'},
- {kick:"Model 03 · Agent",title:"Agent Cube",text:"The agent shows a diff before applying it, asks before shell commands, and rolls multi-file edits back atomically if anything fails. Dry-run previews everything.",code:'<span class="g">$</span> freeagent6 ask --dry-run "…"\ndiff shown · nothing changed\n<span class="g">✓</span> 216 tests passing'},
- {kick:"Model 04 · History",title:"Commit Helix",text:"Built in public on GitHub and updated twice a day: bug hunt first, regression test for every fix, changelog with every release. Star it to follow along.",code:'<span class="g">$</span> git log --oneline\nv0.5.1 · doctor CI gate\nv0.5.0 · offline toolbox'}];
+ {kick:"Model 03 · Agent",title:"Agent Cube",text:"The agent shows a diff before applying it, asks before shell commands, and rolls multi-file edits back atomically if anything fails. Dry-run previews everything.",code:'<span class="g">$</span> freeagent6 ask --dry-run "…"\ndiff shown · nothing changed\n<span class="g">✓</span> 232 tests passing'},
+ {kick:"Model 04 · History",title:"Commit Helix",text:"Built in public on GitHub and updated twice a day: bug hunt first, regression test for every fix, changelog with every release. Star it to follow along.",code:'<span class="g">$</span> git log --oneline\nv0.5.2 · shell sandbox hardening\nv0.5.1 · doctor CI gate'}];
 var GEOS=[ico(),torus(),cube(),helix()],models=[].slice.call(document.querySelectorAll(".model")),states=[],labVisible=false;
 models.forEach(function(el,i){states.push({el:el,cv:el.querySelector("canvas"),geo:GEOS[i],
  rotY:i*.8,rotX:.45,vel:0,pulse:0,sel:i===0,drag:false,lx:0,ly:0});
@@ -1298,6 +1305,7 @@ fetch("https://api.github.com/repos/keshavstack/freeagent6").then(function(r){if
  $("ghStars").textContent=d.stargazers_count;$("ghForks").textContent=d.forks_count;$("ghIssues").textContent=d.open_issues_count;
  $("liveNote").textContent="Live from api.github.com · updated "+new Date(d.updated_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" · Python · MIT";
 }).catch(function(){$("liveNote").textContent="Showing last verified numbers (GitHub API unreachable right now)."});
+fetch("https://api.github.com/repos/keshavstack/freeagent6/commits?per_page=1").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d[0])return;var c=d[0].commit,msg=c.message.split("\n")[0],m=msg.match(/^(v[\d.]+)[:\s]+(.*)$/);if(m){$("shipVer").textContent=m[1];$("shipMsg").textContent=m[2]}else{$("shipVer").textContent="";$("shipMsg").textContent=msg}var mins=Math.max(1,Math.round((Date.now()-new Date(c.author.date))/6e4));$("shipWhen").textContent=mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago"}).catch(function(){});
 fetch("https://api.github.com/repos/keshavstack/freeagent6/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.tag_name)$("ghRelease").textContent=d.tag_name}).catch(function(){});
 /* install terminal */
 var installs={unix:"$ git clone https://github.com/keshavstack/freeagent6.git\n$ cd freeagent6 && pip install -e .\n$ freeagent6 doctor   # which routes are ready?",
@@ -1310,7 +1318,7 @@ $("copyInstall").addEventListener("click",function(){var t=installs[os].replace(
 /* playground */
 var out={doctor:"$ freeagent6 doctor\n✓ ollama local ready · $0.00\n✓ gemini / groq / openrouter free tiers configured\nbudget guard: $0 default · paid routes locked",
 usage:"$ freeagent6 usage --days 7\nrequests  tokens   cost\n    42    18,204   $0.0000\nmonth-end forecast: $0.0000 (estimate)",
-check:"$ freeagent6 check --strict\n✓ no secrets found\n✓ no debug output\n✓ 216 tests passing",
+check:"$ freeagent6 check --strict\n✓ no secrets found\n✓ no debug output\n✓ 232 tests passing",
 ask:'$ freeagent6 ask "add input validation and run the tests"\n→ diff shown, waiting for your approval…\n✓ applied · tests pass · $0.00 spent',
 help:"Commands: doctor · usage · check · ask · clear\nReal CLI: ask, chat, review, test, explain, stats, todo, changelog, doctor, usage"};
 function run(c){c=(c||"").trim().toLowerCase().replace(/^freeagent6\s+/,"");
