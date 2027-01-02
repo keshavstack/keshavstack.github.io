@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Keshav — FreeAgent6 for $0">
 <meta property="og:description" content="An open-source AI coding agent on local models and free tiers. Hard $0 budget guard.">
 <meta property="og:url" content="https://keshavstack.vercel.app/">
-<meta property="og:image" content="https://keshavstack.vercel.app/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Keshav — FreeAgent6, the $0 AI coding agent"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Keshav — FreeAgent6 for $0"><meta name="twitter:description" content="An open-source AI coding agent on local models and free tiers. Hard $0 budget guard."><meta name="twitter:image" content="https://keshavstack.vercel.app/assets/og-card.png">
+<meta property="og:image" content="https://keshavstack.vercel.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Keshav — FreeAgent6, the $0 AI coding agent"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Keshav — FreeAgent6 for $0"><meta name="twitter:description" content="An open-source AI coding agent on local models and free tiers. Hard $0 budget guard."><meta name="twitter:image" content="https://keshavstack.vercel.app/assets/og.png">
 <meta name="theme-color" content="#060a08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314130e'/%3E%3Cpath d='M20 12v40' stroke='%23f4efe3' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M46 14 24 32l22 18' fill='none' stroke='%232fd08c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='14' r='5' fill='%23dd9426'/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -565,9 +565,39 @@ footer{background:linear-gradient(180deg,#070d09,#030504);border-top:1px solid v
 .gs-msg{margin-top:18px;color:#ece6d4;font-size:16.5px;min-height:1.6em}.fb-sim{margin-top:26px;padding-top:24px;border-top:1px solid rgba(47,208,140,.22)}.fb-sim h4{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.02em;margin:6px 0 6px}.fb-btns{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 14px}.fb-btns button{font-family:var(--mono);font-size:13px;padding:9px 15px;border-radius:999px;border:1px solid rgba(236,230,212,.35);background:transparent;color:#ece6d4;cursor:pointer;transition:all .3s var(--ease)}.fb-btns button:hover{border-color:var(--mint);color:var(--mint)}.fb-btns button[aria-pressed=true]{background:rgba(255,138,112,.16);border-color:#ff8a70;color:#ff8a70;text-decoration:line-through}.fb-btns button.fb-send{background:var(--mint);border-color:var(--mint);color:var(--dark);font-weight:700;text-decoration:none}.fb-btns button.fb-send:hover{color:var(--dark);filter:brightness(1.08)}.fb-btns button:disabled{opacity:.45;cursor:wait}.fb-route.down{border-color:rgba(255,138,112,.6);color:#ff8a70;background:rgba(255,138,112,.08);text-decoration:line-through}.fb-route.trying{border-color:#ece6d4;color:#ece6d4;transform:translateY(-2px)}.fb-route.hit{background:var(--mint);border-color:var(--mint);color:var(--dark);font-weight:700}.fb-route.skip{opacity:.38}@media(prefers-reduced-motion:reduce){.fb-route.trying{transform:none}.fb-btns button{transition:none}}
 .gs-msg b{color:var(--mint)}
 @media(prefers-reduced-motion:reduce){.gs-route,.gs-amount{transition:none}}
+
+/* ===== Animated living background v2 — aurora ribbons, panning grid, particles =====
+   Whole-page, professional: slow mint/amber aurora light drifting over a
+   blueprint grid, fine rising particles. Transform/opacity only (GPU),
+   pauses off-screen/hidden, static under reduced-motion, lighter on mobile. */
+body::before{inset:-18%;animation:bgDrift 22s ease-in-out infinite alternate,auroraHue 16s ease-in-out infinite alternate;
+ background-image:
+  radial-gradient(760px 480px at 78% 10%,rgba(47,208,140,.20),transparent 65%),
+  radial-gradient(680px 440px at 10% 66%,rgba(232,168,62,.11),transparent 65%),
+  radial-gradient(560px 620px at 52% 96%,rgba(53,217,154,.12),transparent 68%),
+  linear-gradient(rgba(238,245,239,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(238,245,239,.05) 1px,transparent 1px);
+ background-size:auto,auto,auto,72px 72px,72px 72px}
+@keyframes auroraHue{from{filter:hue-rotate(-7deg) saturate(1)}to{filter:hue-rotate(9deg) saturate(1.18)}}
+#bgAurora{position:fixed;inset:-25% -10%;z-index:0;pointer-events:none;overflow:hidden;opacity:.85}
+#bgAurora i{position:absolute;left:-20%;width:140%;height:38vh;border-radius:50%;filter:blur(58px);will-change:transform,opacity}
+#bgAurora i:nth-child(1){top:2%;background:linear-gradient(90deg,transparent,rgba(47,208,140,.20) 32%,rgba(53,217,154,.10) 55%,transparent 82%);animation:ribbonA 19s ease-in-out infinite alternate}
+#bgAurora i:nth-child(2){top:38%;background:linear-gradient(90deg,transparent,rgba(232,168,62,.11) 38%,rgba(47,208,140,.13) 68%,transparent 90%);animation:ribbonB 25s ease-in-out infinite alternate}
+#bgAurora i:nth-child(3){top:72%;background:linear-gradient(90deg,transparent,rgba(13,122,75,.22) 30%,rgba(47,208,140,.10) 62%,transparent 88%);animation:ribbonA 29s ease-in-out infinite alternate-reverse}
+@keyframes ribbonA{from{transform:translate3d(-4%,-3vh,0) rotate(-4deg) scaleY(.82);opacity:.65}to{transform:translate3d(4%,4vh,0) rotate(3deg) scaleY(1.18);opacity:1}}
+@keyframes ribbonB{from{transform:translate3d(4%,2vh,0) rotate(3deg) scaleY(1.1);opacity:.55}to{transform:translate3d(-4%,-4vh,0) rotate(-3deg) scaleY(.8);opacity:.95}}
+#bgGrid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(238,245,239,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(238,245,239,.035) 1px,transparent 1px);
+ background-size:72px 72px;animation:gridPan 14s linear infinite;
+ -webkit-mask-image:radial-gradient(115% 85% at 50% 8%,#000 25%,transparent 94%);mask-image:radial-gradient(115% 85% at 50% 8%,#000 25%,transparent 94%)}
+@keyframes gridPan{from{background-position:0 0,0 0}to{background-position:72px 72px,72px 72px}}
+#bgParticles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.75}
+@media(max-width:760px){#bgAurora i{filter:blur(42px);height:30vh}#bgGrid{background-size:52px 52px;animation-duration:20s}@keyframes gridPan{from{background-position:0 0,0 0}to{background-position:52px 52px,52px 52px}}}
+@media(prefers-reduced-motion:reduce){body::before,#bgAurora i,#bgGrid{animation:none!important}#bgParticles{display:none}}
+@media print{#bgAurora,#bgGrid,#bgParticles{display:none!important}}
 </style>
 <script>try{if(sessionStorage.getItem("fa6-intro-seen"))document.documentElement.dataset.introSeen="1"}catch(e){}</script><style>html[data-intro-seen="1"] #intro{display:none!important}</style><noscript><style>#intro{display:none}.hero .kicker,.hero h1,.hero .role,.hero .lede,.hero .cta,.hero .stats,.hero .term,h2 .w,tbody tr,.tl>div,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript></head>
-<body><a class="skip" href="#main">Skip to content</a>
+<body><a class="skip" href="#main">Skip to content</a><div id="bgAurora" aria-hidden="true"><i></i><i></i><i></i></div><div id="bgGrid" aria-hidden="true"></div><canvas id="bgParticles" aria-hidden="true"></canvas>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Five second introduction showing Keshav's real GitHub project FreeAgent6, shown once per session. Click anywhere to skip it and enter the site.">
 <canvas id="introGl" aria-hidden="true"></canvas><div class="fx-vig" aria-hidden="true"></div><div class="fx-scan" aria-hidden="true"></div><div class="fx-sweep" aria-hidden="true"></div>
 <section class="scene sc1" aria-hidden="true"><div class="ghwin zoom"><div class="gh-bar"><span class="gh-dots"><i></i><i></i><i></i></span><span class="gh-url">🔒 <span id="typeUrl"></span><span class="type-cur"></span></span></div>
@@ -1506,6 +1536,23 @@ send.addEventListener("click",function(){
  next();
 });
 })();
+</script>
+<script>
+/* Whole-page particles: capped count, DPR-capped, pauses when hidden,
+   fully off under reduced-motion. */
+(function(){var c=document.getElementById("bgParticles");if(!c)return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();return}
+var x=c.getContext("2d"),W=0,H=0,ps=[],run=true,raf=0,last=0;
+function size(){var d=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+"px";c.style.height=H+"px";x.setTransform(d,0,0,d,0,0);
+ var n=W<760?30:64;ps=[];for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.7,s:6+Math.random()*16,ph:Math.random()*6.28,a:.14+Math.random()*.4,amber:Math.random()<.18})}
+function frame(t){if(!run)return;raf=requestAnimationFrame(frame);if(t-last<33)return;var dt=Math.min((t-last)/1000,.05);last=t;
+ x.clearRect(0,0,W,H);for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.s*dt;p.ph+=dt*.7;p.x+=Math.sin(p.ph)*9*dt;
+  if(p.y<-4){p.y=H+4;p.x=Math.random()*W}if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;
+  var tw=p.a*(.65+.35*Math.sin(p.ph*2));x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);
+  x.fillStyle=p.amber?("rgba(232,168,62,"+tw+")"):("rgba(120,240,190,"+tw+")");x.fill()}}
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(size,180)},{passive:true});
+document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run){last=0;raf=requestAnimationFrame(frame)}else cancelAnimationFrame(raf)});
+size();raf=requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
