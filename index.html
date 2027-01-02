@@ -669,7 +669,7 @@ footer{background:linear-gradient(180deg,#070d09,#030504);border-top:1px solid v
 <div class="mini">FIXME · 2 &nbsp; TODO · 5<br><span class="g">--format markdown</span></div></article>
 <article class="card3d reveal"><div class="layer"><code>freeagent6 changelog</code><h3>Release notes, written</h3>
 <p>Grouped notes from git history — and it refuses to clobber hand-written ones.</p></div>
-<div class="big layer2">v0.7<small>.0</small></div></article>
+<div class="big layer2">v0.7<small>.1</small></div></article>
 <article class="card3d wide reveal"><div class="layer"><code>freeagent6 usage --forecast</code><h3>Month-end spend, projected honestly</h3>
 <p>A straight-line estimate, labelled as one — with a warning if the pace would hit the budget guard. At the default budget the forecast is boring, on purpose.</p></div>
 <div class="big layer2">$0.0000</div></article>
@@ -770,7 +770,7 @@ route 5 · paid        <span class="a">locked at $0</span></div>
 
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Command reference</p><h2>Calm, readable, <em>scriptable.</em></h2><p>Most commands support <code style="font-family:var(--mono)">--json</code> for scripts and CI. This section deliberately sits still.</p></div>
-<div class="tablewrap reveal"><table>
+<input class="faq-search reveal" id="cmdSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Filter 23 commands — try “undo” or “json”…" aria-label="Filter command reference"><p id="cmdCount" role="status" style="font-family:var(--mono);font-size:13px;color:var(--ink2);margin:-8px 0 14px">23 commands</p><div class="tablewrap reveal"><table id="cmdTable">
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code>freeagent6 ask "task"</code></td><td>One-shot agent task in the current project</td></tr>
 <tr><td><code>freeagent6 chat --session name</code></td><td>Interactive session, resumable later</td></tr>
@@ -795,19 +795,19 @@ route 5 · paid        <span class="a">locked at $0</span></div>
 <tr><td><code>freeagent6 fix</code></td><td>Test-fix loop: run tests, agent fixes, re-run</td></tr>
 <tr><td><code>freeagent6 search PATTERN</code></td><td>Offline codebase search; secret files never read</td></tr>
 <tr><td><code>git diff | freeagent6 ask --stdin "review"</code></td><td>Pipe anything into a task</td></tr>
-</tbody></table></div>
+</tbody></table><p id="cmdEmpty" role="status" hidden style="padding:18px 4px">No command matches that filter — clear it to see all 23.</p></div>
 </div></section>
 
 <section id="install" style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><p class="kicker">Install</p><h2>Running in <em>two minutes.</em></h2><p>Python 3.10+, zero runtime dependencies. Source install is the honest path today; the PyPI package is prepared but not yet published.</p></div>
 <div class="install-grid">
-<div class="reveal"><div class="codebox"><button class="copy" data-copy="git clone https://github.com/keshavstack/freeagent6.git&#10;cd freeagent6&#10;pip install -e .&#10;freeagent6 doctor">Copy</button><span class="d"># from source (works today)</span>
+<div class="reveal"><div class="codebox"><button type="button" class="copy" data-copy="git clone https://github.com/keshavstack/freeagent6.git&#10;cd freeagent6&#10;pip install -e .&#10;freeagent6 doctor">Copy</button><span class="d"># from source (works today)</span>
 git clone https://github.com/keshavstack/freeagent6.git
 cd freeagent6
 pip install -e .
 <span class="g">freeagent6 doctor</span>   <span class="d"># which routes are ready?</span></div>
 <p class="note">Then <code style="font-family:var(--mono)">freeagent6 init</code> in your project and <code style="font-family:var(--mono)">freeagent6 ask "explain this repo"</code>.</p></div>
-<div class="reveal"><div class="codebox"><button class="copy" data-copy="freeagent6 ask &quot;add input validation to app.py and run the tests&quot;">Copy</button><span class="d"># your first task</span>
+<div class="reveal"><div class="codebox"><button type="button" class="copy" data-copy="freeagent6 ask &quot;add input validation to app.py and run the tests&quot;">Copy</button><span class="d"># your first task</span>
 <span class="g">freeagent6 ask</span> "add input validation
   to app.py and run the tests"
 
@@ -831,7 +831,7 @@ pip install -e .
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="sec-head reveal"><p class="kicker">FAQ</p><h2>Straight answers.</h2></div><input class="faq-search reveal" id="faqSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search questions…" aria-label="Search FAQ">
+<div class="sec-head reveal"><p class="kicker">FAQ</p><h2>Straight answers.</h2></div><input class="faq-search reveal" id="faqSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search questions…" aria-label="Search FAQ"><p id="faqEmpty" role="status" hidden>No questions match that search yet — try “budget”, “keys” or “contribute”.</p>
 <div class="reveal">
 <details><summary>Is it really $0?</summary><p>Yes, by construction. The default budget is $0 and the guard blocks paid routes before a request is sent. Local Ollama needs no account at all; cloud routes use legitimate free tiers with your own keys.</p></details>
 <details><summary>Does it bypass anyone's paywall?</summary><p>No. No fake accounts, no promo abuse, no payment bypass. It routes between a local model and published free tiers, respecting their rate limits with fallback and backoff.</p></details>
@@ -1374,7 +1374,7 @@ var DATA=[
  {kick:"Model 01 · Router",title:"Router Core",text:"Every request starts local with Ollama, then falls back through Gemini, Groq and OpenRouter free models. A rate limit moves the request along instead of failing it.",code:'<span class="g">$</span> freeagent6 doctor --live\nroute 1 · ollama      <span class="g">$0.00</span>\nroute 5 · paid        <span class="a">locked at $0</span>'},
  {kick:"Model 02 · Guard",title:"Budget Ring",text:"The budget defaults to exactly $0. Paid routes are refused before a request is ever sent, and usage proves the total — boring on purpose.",code:'<span class="g">$</span> freeagent6 usage --forecast\nmonth-end estimate    <span class="g">$0.0000</span>\nbudget guard          <span class="a">on</span>'},
  {kick:"Model 03 · Agent",title:"Agent Cube",text:"The agent shows a diff before applying it, asks before shell commands, and rolls multi-file edits back atomically if anything fails. Dry-run previews everything.",code:'<span class="g">$</span> freeagent6 ask --dry-run "…"\ndiff shown · nothing changed\n<span class="g">✓</span> 340 tests passing'},
- {kick:"Model 04 · History",title:"Commit Helix",text:"Built in public on GitHub and updated twice a day: bug hunt first, regression test for every fix, changelog with every release. Star it to follow along.",code:'<span class="g">$</span> git log --oneline\nv0.7.0 · undo + fix loop\nv0.6.0 · repo map + templates'}];
+ {kick:"Model 04 · History",title:"Commit Helix",text:"Built in public on GitHub and updated twice a day: bug hunt first, regression test for every fix, changelog with every release. Star it to follow along.",code:'<span class="g">$</span> git log --oneline\nv0.7.1 · hardening merged · 340 tests\nv0.7.0 · undo + fix loop'}];
 var GEOS=[ico(),torus(),cube(),helix()],models=[].slice.call(document.querySelectorAll(".model")),states=[],labVisible=false;
 models.forEach(function(el,i){states.push({el:el,cv:el.querySelector("canvas"),geo:GEOS[i],
  rotY:i*.8,rotX:.45,vel:0,pulse:0,sel:i===0,drag:false,lx:0,ly:0});
@@ -1430,7 +1430,7 @@ fetch("https://api.github.com/repos/keshavstack/freeagent6").then(function(r){if
  $("liveNote").textContent="Live from api.github.com · updated "+new Date(d.updated_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" · Python · MIT";
 }).catch(function(){$("liveNote").textContent="Showing last verified numbers (GitHub API unreachable right now)."});
 fetch("https://api.github.com/repos/keshavstack/freeagent6/commits?per_page=1").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d[0])return;var c=d[0].commit,msg=c.message.split("\n")[0],m=msg.match(/^(v[\d.]+)[:\s]+(.*)$/);if(m){$("shipVer").textContent=m[1];$("shipMsg").textContent=m[2]}else{$("shipVer").textContent="";$("shipMsg").textContent=msg}var mins=Math.max(1,Math.round((Date.now()-new Date(c.author.date))/6e4));$("shipWhen").textContent=mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago"}).catch(function(){});
-fetch("https://api.github.com/repos/keshavstack/freeagent6/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.tag_name)$("ghRelease").textContent=d.tag_name}).catch(function(){});
+fetch("https://api.github.com/repos/keshavstack/freeagent6/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.tag_name)return;var cur=$("ghRelease").textContent.trim(),num=function(v){return v.replace(/^v/,"").split(".").map(Number)},a=num(d.tag_name),b=num(cur);for(var i=0;i<3;i++){if((a[i]||0)>(b[i]||0)){$("ghRelease").textContent=d.tag_name;return}if((a[i]||0)<(b[i]||0))return}$("ghRelease").textContent=d.tag_name}).catch(function(){});
 /* install terminal */
 var installs={unix:"$ git clone https://github.com/keshavstack/freeagent6.git\n$ cd freeagent6 && pip install -e .\n$ freeagent6 doctor   # which routes are ready?",
 win:"> git clone https://github.com/keshavstack/freeagent6.git\n> cd freeagent6\n> py -m pip install -e .\n> freeagent6 doctor"};
@@ -1468,9 +1468,15 @@ var gsUpdate=function(){var v=+gsR.value,d=(v/100).toFixed(2);
  else{gsP.classList.remove("locked");gsP.textContent="5 · Paid · capped at $"+d;
   gsM.innerHTML="Free routes still go first. Paid is only a last resort, and the guard hard-stops at <b>$"+d+"</b> — never a cent past it."}};
  gsR.addEventListener("input",gsUpdate);gsUpdate()}
+/* command reference filter */
+var cs=$("cmdSearch");if(cs)cs.addEventListener("input",function(){var q=this.value.trim().toLowerCase(),shown=0;
+ document.querySelectorAll("#cmdTable tbody tr").forEach(function(r){var hit=!q||r.textContent.toLowerCase().includes(q);r.style.display=hit?"":"none";if(hit)shown++});
+ var cc=$("cmdCount");if(cc)cc.textContent=shown+(shown===1?" command":" commands")+(q?" match":"");
+ var ce=$("cmdEmpty");if(ce)ce.hidden=shown>0});
 /* FAQ search */
-var fs=$("faqSearch");if(fs)fs.addEventListener("input",function(){var q=this.value.toLowerCase();
- document.querySelectorAll("details").forEach(function(d){d.style.display=d.textContent.toLowerCase().includes(q)?"":"none"})});
+var fs=$("faqSearch");if(fs)fs.addEventListener("input",function(){var q=this.value.trim().toLowerCase(),shown=0;
+ document.querySelectorAll("details").forEach(function(d){var hit=!q||d.textContent.toLowerCase().includes(q);d.style.display=hit?"":"none";if(hit)shown++});
+ var fe=$("faqEmpty");if(fe)fe.hidden=shown>0});
 })();
 </script>
 <script>
